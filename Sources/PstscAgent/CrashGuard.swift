@@ -23,7 +23,7 @@ enum CrashGuard {
         let crashedLastTime = fm.fileExists(atPath: markerURL.path)
         try? Data("\(getpid())".utf8).write(to: markerURL)
         if crashedLastTime {
-            FileHandle.standardError.write(Data("[kkguai] 上次没有正常退出（可能是崩溃）\n".utf8))
+            FileHandle.standardError.write(Data("[WindowBridge] The previous session ended unexpectedly.\n".utf8))
         }
         // 重启次数通过环境变量跨进程传递。
         if let raw = ProcessInfo.processInfo.environment["KKGUAI_RELAUNCH_COUNT"],

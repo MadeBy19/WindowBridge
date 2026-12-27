@@ -1,21 +1,21 @@
 ---
-title: kkguai troubleshooting
-description: Fix connection, credential, RemoteApp, input method, Retina, multi-monitor and security problems in kkguai.
+title: WindowBridge troubleshooting
+description: Fix connection, credential, RemoteApp, input method, Retina, multi-monitor and security problems in WindowBridge.
 ---
 
-# kkguai troubleshooting
+# WindowBridge troubleshooting
 
-[中文](../troubleshooting.html) · **English**
+[中文](../zh/troubleshooting.html) · **English**
 
 Find your symptom below instead of reading top to bottom.
 
-If you haven't installed it yet, start with the [install steps in the README](https://github.com/kkguai666/kkguai#install).
+If you haven't installed it yet, start with the [install steps in the README](https://github.com/MadeBy19/WindowBridge#install).
 
 ---
 
 ## Can't connect to the Windows PC
 
-**First check that this Windows PC can be reached by Remote Desktop at all.** Try once with Microsoft's Windows App (formerly Microsoft Remote Desktop). If that can't connect either, the problem is Windows or the network, not kkguai.
+**First check that this Windows PC can be reached by Remote Desktop at all.** Try once with Microsoft's Windows App (formerly Microsoft Remote Desktop). If that can't connect either, the problem is Windows or the network, not WindowBridge.
 
 Check each item:
 
@@ -48,13 +48,13 @@ The RemoteApp "one window per program" mode needs the target account to have no 
 - at the Windows PC itself (the console session), or
 - over Remote Desktop from another machine (Windows App and the like),
 
-kkguai can't connect, or connects and then gets kicked by the server.
+WindowBridge can't connect, or connects and then gets kicked by the server.
 
 What to do:
 
 1. Sign out of that session (not just disconnect), or
-2. choose "Sign Out Session and Connect" in kkguai, or
-3. give kkguai its own account and import `single-session.reg` from the release to avoid multiple sessions.
+2. choose "Sign Out Session and Connect" in WindowBridge, or
+3. give WindowBridge its own account and import `single-session.reg` from the repository to avoid multiple sessions.
 
 ## The app list is empty, or clicking an app does nothing
 
@@ -71,20 +71,20 @@ What to do:
 
 ## Text looks blurry
 
-- kkguai uses 200% session scaling and 2× pixel rendering. Make sure the Mac display isn't in a scaled mode that changes the logical resolution (System Settings → Displays).
+- WindowBridge uses 200% session scaling and 2× pixel rendering. Make sure the Mac display isn't in a scaled mode that changes the logical resolution (System Settings → Displays).
 - On an external display, make sure the window is on the right screen, then reconnect once so the session negotiates the new display layout.
 - Still blurry: attach a screenshot, the display model, the macOS version, and the resolution from About This Mac → Displays.
 
 ## Window drag stutters, or resizing leaves black edges
 
-- 0.1.1 fixed the black bars on the right/bottom edge after a resize. Check the version in About kkguai first.
+- 0.1.1 fixed the black bars on the right/bottom edge after a resize. Check the version in About WindowBridge first.
 - Dragging and resizing happen locally on the Mac first and sync to the remote on release; if the window "jumps" after you let go, that's usually network latency, not rendering.
 - With high latency, rule out Wi-Fi and the public internet first; a direct LAN link or Tailscale is usually steadier.
 
 ## Multi-monitor layout is wrong
 
 - Arrange the Mac's displays before connecting (System Settings → Displays → Arrange).
-- kkguai mirrors the Mac layout to the remote; if you change the layout after connecting, reconnect once.
+- WindowBridge mirrors the Mac layout to the remote; if you change the layout after connecting, reconnect once.
 - If windows can only stay on the primary display, attach the display count and a screenshot of the arrangement.
 
 ## Security
@@ -92,12 +92,12 @@ What to do:
 - **Never expose 3389 to the internet.** Use Tailscale, WireGuard or another VPN.
 - Use a strong password on the remote account; never a blank one.
 - RDP traffic itself is encrypted, but an exposed port invites scanning and brute force.
-- kkguai keeps connection details only in your Mac's Keychain; nothing is uploaded to any server.
+- WindowBridge keeps connection details only in your Mac's Keychain; nothing is uploaded to any server.
 
 ## Uninstall
 
 ```bash
-rm -rf /Applications/kkguai.app
+rm -rf /Applications/WindowBridge.app
 ```
 
 Connection profiles and Keychain entries can be removed by searching for `pstsc` in Keychain Access.
@@ -106,11 +106,11 @@ Connection profiles and Keychain entries can be removed by searching for `pstsc`
 
 ## Still stuck?
 
-Open an [issue](https://github.com/kkguai666/kkguai/issues) with:
+Open an [issue](https://github.com/MadeBy19/WindowBridge/issues) with:
 
 - macOS version and Mac model (Apple Silicon / Intel)
 - Windows version (10/11, Pro/Home)
 - How the machines are connected (LAN / VPN / Tailscale)
-- kkguai version
+- WindowBridge version
 - Steps to reproduce and screenshots; logs are in `~/Library/Logs/Pstsc/`
 - The output of `diagnose.ps1` on Windows (remove passwords and other sensitive data first)

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindowBridge troubleshooting</title>
+<link rel="canonical" href="https://madeby19.github.io/WindowBridge/troubleshooting.html">
+<link rel="icon" href="../assets/mark.svg">
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:17px/1.65 system-ui;color:#172132}h2{margin-top:2em}a{color:#1260ac}pre{padding:1rem;background:#eff5fa;overflow:auto}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a href="index.html">WindowBridge</a>
+<main>
+<h1>WindowBridge troubleshooting</h1>
+<p><a href="../zh/troubleshooting.html">中文</a> · <strong>English</strong></p>
+<p>Find your symptom below instead of reading top to bottom.</p>
+<p>If you haven't installed it yet, start with the <a href="https://github.com/MadeBy19/WindowBridge#install">install steps in the README</a>.</p>
+<hr />
+<h2>Can't connect to the Windows PC</h2>
+<p><strong>First check that this Windows PC can be reached by Remote Desktop at all.</strong> Try once with Microsoft's Windows App (formerly Microsoft Remote Desktop). If that can't connect either, the problem is Windows or the network, not WindowBridge.</p>
+<p>Check each item:</p>
+<ol>
+<li><strong>Windows edition</strong>: Pro or Enterprise is required. Home cannot host RDP.</li>
+<li><strong>Remote Desktop switch</strong>: Settings → System → Remote Desktop → On. Or run this in an administrator PowerShell:</li>
+</ol>
+<p><code>powershell
+   Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
+   Enable-NetFirewallRule -Group '@FirewallAPI.dll,-28752'</code></p>
+<ol>
+<li><strong>Right address</strong>: the LAN IP on a local network, a 100.x address on Tailscale. Don't enter <code>localhost</code>.</li>
+<li><strong>Reachable</strong>: on the Mac, <code>ping</code> or <code>nc -vz &lt;address&gt; 3389</code>. On Tailscale both machines must be online.</li>
+<li><strong>Port</strong>: 3389 by default. Corporate networks and cloud hosts may change it or block 3389.</li>
+<li><strong>Router / firewall</strong>: if you only use it on the LAN, don't map 3389 to the internet; across networks, use a VPN or Tailscale.</li>
+</ol>
+<h2>"Wrong account or password"</h2>
+<ul>
+<li>Account format: for a local account use <code>PCNAME\username</code> or <code>.\username</code>; for a domain account use <code>DOMAIN\username</code>.</li>
+<li>Microsoft account: first confirm on the PC itself that you can sign in to Remote Desktop with "username + PIN/password". Sometimes you need the Microsoft account email instead.</li>
+<li><strong>RDP does not accept a blank password.</strong> Windows blocks network logon without a password by default; set a password on the account first.</li>
+<li>If the password has special characters, make sure your input method didn't insert full-width characters.</li>
+</ul>
+<h2>Connects, then drops immediately, or keeps reconnecting</h2>
+<p>The most common cause: <strong>the same account already has a desktop session.</strong></p>
+<p>The RemoteApp "one window per program" mode needs the target account to have no signed-in desktop session. If that account is signed in:</p>
+<ul>
+<li>at the Windows PC itself (the console session), or</li>
+<li>over Remote Desktop from another machine (Windows App and the like),</li>
+</ul>
+<p>WindowBridge can't connect, or connects and then gets kicked by the server.</p>
+<p>What to do:</p>
+<ol>
+<li>Sign out of that session (not just disconnect), or</li>
+<li>choose "Sign Out Session and Connect" in WindowBridge, or</li>
+<li>give WindowBridge its own account and import <code>single-session.reg</code> from the repository to avoid multiple sessions.</li>
+</ol>
+<h2>The app list is empty, or clicking an app does nothing</h2>
+<ol>
+<li>Confirm <strong><code>enable-remoteapp.reg</code> from the release was imported as administrator</strong>, and that Windows was restarted. It allows programs that aren't registered as RemoteApps to run as windows.</li>
+<li>Confirm the Remote Desktop settings on Windows don't restrict the program list.</li>
+<li>On Windows, run <code>remote/diagnose.ps1</code> (as administrator) and paste the output into an issue. The script checks the RDP switch, the firewall, sessions and RemoteApp policy.</li>
+</ol>
+<h2>Chinese/Japanese/Korean input doesn't work, or characters repeat</h2>
+<ul>
+<li>Type with the Mac input method: the candidate window should appear on the Mac, and the chosen characters go to the remote program.</li>
+<li>Keep the remote Windows <strong>English keyboard (en-US)</strong> as the default input method, so the remote side doesn't compose the text a second time. If the remote only has an IME, add en-US in Windows Settings and make it the default.</li>
+<li>Confirm you're on 0.1.1 or later (earlier builds may lack proper Unicode input negotiation).</li>
+<li>If it only fails in one specific program, name the program and the input method in an issue.</li>
+</ul>
+<h2>Text looks blurry</h2>
+<ul>
+<li>WindowBridge uses 200% session scaling and 2× pixel rendering. Make sure the Mac display isn't in a scaled mode that changes the logical resolution (System Settings → Displays).</li>
+<li>On an external display, make sure the window is on the right screen, then reconnect once so the session negotiates the new display layout.</li>
+<li>Still blurry: attach a screenshot, the display model, the macOS version, and the resolution from About This Mac → Displays.</li>
+</ul>
+<h2>Window drag stutters, or resizing leaves black edges</h2>
+<ul>
+<li>0.1.1 fixed the black bars on the right/bottom edge after a resize. Check the version in About WindowBridge first.</li>
+<li>Dragging and resizing happen locally on the Mac first and sync to the remote on release; if the window "jumps" after you let go, that's usually network latency, not rendering.</li>
+<li>With high latency, rule out Wi-Fi and the public internet first; a direct LAN link or Tailscale is usually steadier.</li>
+</ul>
+<h2>Multi-monitor layout is wrong</h2>
+<ul>
+<li>Arrange the Mac's displays before connecting (System Settings → Displays → Arrange).</li>
+<li>WindowBridge mirrors the Mac layout to the remote; if you change the layout after connecting, reconnect once.</li>
+<li>If windows can only stay on the primary display, attach the display count and a screenshot of the arrangement.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li><strong>Never expose 3389 to the internet.</strong> Use Tailscale, WireGuard or another VPN.</li>
+<li>Use a strong password on the remote account; never a blank one.</li>
+<li>RDP traffic itself is encrypted, but an exposed port invites scanning and brute force.</li>
+<li>WindowBridge keeps connection details only in your Mac's Keychain; nothing is uploaded to any server.</li>
+</ul>
+<h2>Uninstall</h2>
+<pre><code class="language-bash">rm -rf /Applications/WindowBridge.app
+</code></pre>
+<p>Connection profiles and Keychain entries can be removed by searching for <code>pstsc</code> in Keychain Access.</p>
+<hr />
+<h2>Still stuck?</h2>
+<p>Open an <a href="https://github.com/MadeBy19/WindowBridge/issues">issue</a> with:</p>
+<ul>
+<li>macOS version and Mac model (Apple Silicon / Intel)</li>
+<li>Windows version (10/11, Pro/Home)</li>
+<li>How the machines are connected (LAN / VPN / Tailscale)</li>
+<li>WindowBridge version</li>
+<li>Steps to reproduce and screenshots; logs are in <code>~/Library/Logs/Pstsc/</code></li>
+<li>The output of <code>diagnose.ps1</code> on Windows (remove passwords and other sensitive data first)</li>
+</ul>
+</main>
+</body>
+</html>

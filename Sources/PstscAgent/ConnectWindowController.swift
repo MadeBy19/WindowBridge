@@ -38,7 +38,7 @@ final class ConnectWindowController: NSWindowController {
     init() {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 320),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = L("kkguai — 원격 PC 연결")
+        window.title = L("WindowBridge — 원격 PC 연결")
         super.init(window: window)
 
         let defaults = UserDefaults.standard
@@ -199,7 +199,7 @@ final class ConnectWindowController: NSWindowController {
             profilePopUp.menu?.addItem(.separator())
             for entry in recents {
                 guard let host = entry["host"] else { continue }
-                let title = L("从列表移除 %@", host)
+                let title = L("목록에서 %@ 제거", host)
                 let item = NSMenuItem(title: title, action: #selector(removeRecent(_:)), keyEquivalent: "")
                 item.target = self
                 item.representedObject = host

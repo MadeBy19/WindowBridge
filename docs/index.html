@@ -1,71 +1,27 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
-<head>
+<html lang="en" data-lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kkguai — 把 Windows 程序变成 Mac 原生窗口 / Run Windows apps as native Mac windows</title>
-<meta name="description" content="kkguai 是一款免费开源的 macOS RemoteApp 客户端：连接你已有的 Windows 电脑，让每个 Windows 程序变成 Mac 上的原生窗口。不用虚拟机，不用整块远程桌面，也不用买 Parallels。">
-<link rel="canonical" href="https://kkguai666.github.io/kkguai/">
-<link rel="alternate" hreflang="zh-CN" href="https://kkguai666.github.io/kkguai/">
-<link rel="alternate" hreflang="en" href="https://kkguai666.github.io/kkguai/en/">
-<link rel="alternate" hreflang="x-default" href="https://kkguai666.github.io/kkguai/">
+<title>WindowBridge — Run Windows apps as native Mac windows</title>
+<meta name="description" content="WindowBridge is a free, open-source RemoteApp client for macOS: every Windows app opens as its own native Mac window. No virtual machine, no full remote desktop, no Parallels subscription.">
+<link rel="canonical" href="https://madeby19.github.io/WindowBridge/">
+<link rel="alternate" hreflang="zh-CN" href="https://madeby19.github.io/WindowBridge/zh/">
+<link rel="alternate" hreflang="en" href="https://madeby19.github.io/WindowBridge/">
+<link rel="alternate" hreflang="x-default" href="https://madeby19.github.io/WindowBridge/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="kkguai — 把 Windows 程序变成 Mac 原生窗口">
-<meta property="og:description" content="不用虚拟机，不用整块远程桌面，也不用再买 Parallels。免费开源。">
-<meta property="og:url" content="https://kkguai666.github.io/kkguai/">
-<meta property="og:image" content="https://kkguai666.github.io/kkguai/assets/social.png">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="WindowBridge — Run Windows apps as native Mac windows">
+<meta property="og:description" content="No virtual machine, no full remote desktop, no Parallels subscription. Free and open source.">
+<meta property="og:url" content="https://madeby19.github.io/WindowBridge/">
+<meta property="og:image" content="https://madeby19.github.io/WindowBridge/assets/mark.svg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="kkguai — 把 Windows 程序变成 Mac 原生窗口">
-<meta name="twitter:description" content="不用虚拟机，也不用再买 Parallels。免费开源。">
-<meta name="twitter:image" content="https://kkguai666.github.io/kkguai/assets/social.png">
+<meta name="twitter:title" content="WindowBridge — Run Windows apps as native Mac windows">
+<meta name="twitter:description" content="No VM, no full remote desktop, no Parallels. Free and open source.">
+<meta name="twitter:image" content="https://madeby19.github.io/WindowBridge/assets/mark.svg">
 <meta name="theme-color" content="#09090B">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<script type="application/ld+json" id="ld">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://kkguai666.github.io/kkguai/#website",
-      "url": "https://kkguai666.github.io/kkguai/",
-      "name": "kkguai",
-      "inLanguage": ["zh-CN", "en"]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://kkguai666.github.io/kkguai/#app",
-      "name": "kkguai",
-      "url": "https://kkguai666.github.io/kkguai/",
-      "description": "免费开源的 macOS RemoteApp 客户端：连接已有的 Windows 电脑，把每个 Windows 程序变成 Mac 上的原生窗口。不用虚拟机，不用整块远程桌面，也不用 Parallels。",
-      "applicationCategory": "UtilitiesApplication",
-      "applicationSubCategory": "RemoteApp / RDP client",
-      "operatingSystem": "macOS 14+ (Apple Silicon)",
-      "softwareVersion": "0.3.0",
-      "license": "https://opensource.org/license/mit",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "downloadUrl": "https://github.com/kkguai666/kkguai/releases/latest",
-      "sameAs": ["https://github.com/kkguai666/kkguai"],
-      "screenshot": "https://kkguai666.github.io/kkguai/assets/social.png",
-      "inLanguage": ["zh-CN", "en"]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "需要什么版本的 Windows？", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 / 11 专业版或企业版，并开启远程桌面。家庭版不能作为 RDP 主机。" } },
-        { "@type": "Question", "name": "Windows 电脑要一直开着吗？", "acceptedAnswer": { "@type": "Answer", "text": "要。程序本身运行在那台机器上，kkguai 只负责显示窗口和发送输入。" } },
-        { "@type": "Question", "name": "不在同一个局域网能用吗？", "acceptedAnswer": { "@type": "Answer", "text": "能。VPN、Tailscale、端口转发都可以。建议不要直接暴露 3389。" } },
-        { "@type": "Question", "name": "为什么首次打开要执行 xattr？", "acceptedAnswer": { "@type": "Answer", "text": "发布包还没有经过 Apple 公证，下载后 macOS 会隔离它。去掉隔离标记只需要一条命令。" } },
-        { "@type": "Question", "name": "和 Parallels 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "Parallels 在 Mac 里跑一整台 Windows 虚拟机并收取订阅费；kkguai 用你已有的 Windows 电脑，免费、不占 Mac 资源。" } },
-        { "@type": "Question", "name": "Intel Mac 能用吗？", "acceptedAnswer": { "@type": "Answer", "text": "当前发布包只支持 Apple Silicon。Intel Mac 可以从源码构建。" } },
-        { "@type": "Question", "name": "安全吗？", "acceptedAnswer": { "@type": "Answer", "text": "连接走标准 RDP 并加密传输。建议放在局域网、VPN 或 Tailscale 里，给账号设置强密码。" } }
-      ]
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://madeby19.github.io/WindowBridge/#website","url":"https://madeby19.github.io/WindowBridge/","name":"WindowBridge","inLanguage":["zh-CN","en"]},{"@type":"SoftwareApplication","@id":"https://madeby19.github.io/WindowBridge/#app","name":"WindowBridge","url":"https://madeby19.github.io/WindowBridge/","description":"Free, open-source RemoteApp client for macOS: turn Windows apps into native Mac windows. No virtual machine, no full remote desktop, no Parallels.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"RemoteApp / RDP client","operatingSystem":"macOS 14+ (Apple Silicon)","softwareVersion":"0.4.0","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/MadeBy19/WindowBridge/releases/latest","sameAs":["https://github.com/MadeBy19/WindowBridge"],"screenshot":"https://madeby19.github.io/WindowBridge/assets/mark.svg","inLanguage":["zh-CN","en"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Windows version do I need?","acceptedAnswer":{"@type":"Answer","text":"Windows 10/11 Pro or Enterprise with Remote Desktop enabled. Windows Home cannot host RDP."}},{"@type":"Question","name":"Does the Windows PC have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes. The apps run on that machine; WindowBridge only displays their windows and sends input."}},{"@type":"Question","name":"Can I use it outside my LAN?","acceptedAnswer":{"@type":"Answer","text":"Yes, through a VPN, Tailscale or a port forward. Do not expose port 3389 directly to the internet."}},{"@type":"Question","name":"Why the xattr command on first launch?","acceptedAnswer":{"@type":"Answer","text":"The release is not notarized by Apple, so macOS quarantines it after download. Removing the quarantine flag takes one command."}},{"@type":"Question","name":"How is this different from Parallels?","acceptedAnswer":{"@type":"Answer","text":"Parallels runs a full Windows VM and charges a subscription; WindowBridge uses a Windows PC you already own and is free."}},{"@type":"Question","name":"Does it work on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"The current release is Apple Silicon only. Intel Macs can build from source."}},{"@type":"Question","name":"Is it secure?","acceptedAnswer":{"@type":"Answer","text":"The connection uses standard encrypted RDP. Keep it on a LAN, VPN or Tailscale and use a strong account password."}}]}]}</script>
 <style>
   :root {
     --bg: #09090B;
@@ -435,20 +391,20 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="kkguai">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="11" width="39" height="30" rx="7" fill="none" stroke="#7CB3EF" stroke-width="3.5"/><rect x="20" y="23" width="39" height="30" rx="7" fill="#0A0A0B" stroke="#DADCE1" stroke-width="3.5"/><path d="M28 33h10M28 39h16" stroke="#DADCE1" stroke-width="3" stroke-linecap="round"/></svg>
-      kkguai
+    <a class="brand" href="#top" aria-label="WindowBridge">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="11" width="39" height="30" rx="7" fill="none" stroke="#7CB3EF" stroke-width="3.5"></rect><rect x="20" y="23" width="39" height="30" rx="7" fill="#0A0A0B" stroke="#DADCE1" stroke-width="3.5"></rect><path d="M28 33h10M28 39h16" stroke="#DADCE1" stroke-width="3" stroke-linecap="round"></path></svg>
+      WindowBridge
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#why" data-en="Why">为什么</a>
-      <a href="#compare" data-en="Compare">对比</a>
-      <a href="#start" data-en="Get started">开始</a>
-      <a href="#faq" data-en="FAQ">常见问题</a>
-      <a href="https://github.com/kkguai666/kkguai">GitHub</a>
+      <a href="#why">Why</a>
+      <a href="#compare">Compare</a>
+      <a href="#start">Get started</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/MadeBy19/WindowBridge">GitHub</a>
     </nav>
     <div class="nav-right">
-      <a class="lang-btn" id="lang" href="en/" hreflang="en" aria-label="Switch to English">EN</a>
-      <a class="btn btn-primary" href="https://github.com/kkguai666/kkguai/releases/latest" data-en="Download">下载</a>
+      <a class="lang-btn" id="lang" href="zh/" hreflang="zh-CN" aria-label="切换到中文">中文</a>
+      <a class="btn btn-primary" href="https://github.com/MadeBy19/WindowBridge/releases/latest">Download</a>
     </div>
   </div>
 </header>
@@ -456,62 +412,63 @@
 <main id="top">
   <section class="hero" aria-labelledby="h1">
     <div class="wrap hero-in">
-      <span class="kicker"><span class="dot"></span><span data-en="Free &amp; open source · macOS 14+ · Apple Silicon">免费开源 · macOS 14+ · Apple Silicon</span></span>
+      <span class="kicker"><span class="dot"></span><span>Free &amp; open source · macOS 14+ · Apple Silicon</span></span>
       <h1 id="h1">
-        <span class="zh-only">把 <span class="os-windows">Windows</span> 程序，<br>变成 <span class="os-mac">Mac</span> 原生窗口。</span>
+
         <span class="en-only">Run <span class="os-windows">Windows</span> apps<br>as <span class="os-mac">native Mac</span> windows.</span>
       </h1>
       <p class="lede">
-        <span class="zh-only">不用虚拟机，不用整块远程桌面，也不用再买 Parallels。<br>你已有的那台 Windows 电脑，就是 Mac 的第二块应用区。</span>
+
         <span class="en-only">No virtual machine. No full-screen remote desktop. No second Parallels licence.<br>The Windows PC you already own becomes a second app space for your Mac.</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://github.com/kkguai666/kkguai/releases/latest" data-en="Download for macOS">下载 kkguai</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/kkguai666/kkguai" data-en="View on GitHub">在 GitHub 上看</a>
+        <a class="btn btn-primary btn-lg" href="https://github.com/MadeBy19/WindowBridge/releases/latest">Download for macOS</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/MadeBy19/WindowBridge">View on GitHub</a>
       </div>
+      <p><small>The current download is v0.4.0 and may still appear as kkguai. The WindowBridge name and English default are in the source code only.</small></p>
       <div class="meta-row">
-        <span data-en="Free · MIT">免费 · MIT</span>
-        <span data-en="One window per app">一个程序一个窗口</span>
-        <span data-en="Retina · Chinese IME · Remote cursor">Retina · 中文输入法 · 远端光标</span>
+        <span>Free · MIT</span>
+        <span>One window per app</span>
+        <span>Retina · Chinese IME · Remote cursor</span>
       </div>
     </div>
 
     <div class="wrap stage-wrap">
-      <div class="stage" id="stage" role="img" aria-label="Mac 桌面上并排显示三个 Windows 程序窗口，底部 Dock 中有每个程序的图标" data-en-aria="Three Windows app windows side by side on a Mac desktop, each with its own icon in the Dock below">
+      <div class="stage is-ready" id="stage" role="img" aria-label="Three Windows app windows side by side on a Mac desktop, each with its own icon in the Dock below">
         <span class="seam" aria-hidden="true"></span>
 
         <div class="win win-1">
           <div class="win-bar">
             <span class="lights"><i></i><i></i><i></i></span>
-            <span class="win-title" data-en="Untitled — Notepad">未命名 — 记事本</span>
+            <span class="win-title">Untitled — Notepad</span>
             <span class="win-tools"></span>
           </div>
           <div class="win-body">
-            <div class="win-menu"><span data-en="File">文件</span><span data-en="Edit">编辑</span><span data-en="View">查看</span></div>
-            <div class="note-text"><span class="b">kkguai</span> <span data-en="turns Windows apps<br>into native Mac windows.<br><br>One window per app,<br>one Dock icon each.<br><br>No virtual machine,<br>no full remote desktop.">把 Windows 程序<br>变成 Mac 原生窗口。<br><br>每个程序一个窗口，<br>一个 Dock 图标。<br><br>不用虚拟机，<br>也不用整块远程桌面。</span><span class="cursor"></span></div>
+            <div class="win-menu"><span>File</span><span>Edit</span><span>View</span></div>
+            <div class="note-text"><span class="b">WindowBridge</span> <span>turns Windows apps<br>into native Mac windows.<br><br>One window per app,<br>one Dock icon each.<br><br>No virtual machine,<br>no full remote desktop.</span><span class="cursor"></span></div>
           </div>
         </div>
 
         <div class="win win-2">
           <div class="win-bar">
             <span class="lights"><i></i><i></i><i></i></span>
-            <span class="win-title" data-en="This PC">此电脑</span>
+            <span class="win-title">This PC</span>
             <span class="win-tools"></span>
           </div>
           <div class="ex-wrap">
             <div class="ex-side">
-              <span data-en="Quick access">快速访问</span>
-              <span data-en="Desktop">桌面</span><span data-en="Downloads">下载</span><span data-en="Documents">文档</span><span data-en="Pictures">图片</span>
-              <span class="grp" data-en="This PC">此电脑</span>
-              <span data-en="Windows (C:)">Windows (C:)</span><span data-en="Data (D:)">数据 (D:)</span>
+              <span>Quick access</span>
+              <span>Desktop</span><span>Downloads</span><span>Documents</span><span>Pictures</span>
+              <span class="grp">This PC</span>
+              <span>Windows (C:)</span><span>Data (D:)</span>
             </div>
             <div class="ex-main">
-              <span class="file folder"><i></i><span data-en="Projects">项目</span></span>
-              <span class="file folder"><i></i><span data-en="Invoices">发票</span></span>
-              <span class="file folder"><i></i><span data-en="Backups">备份</span></span>
-              <span class="file"><i></i><span data-en="Report.xlsx">报表.xlsx</span></span>
-              <span class="file"><i></i><span data-en="Contract.docx">合同.docx</span></span>
-              <span class="file"><i></i><span data-en="Readme.txt">说明.txt</span></span>
+              <span class="file folder"><i></i><span>Projects</span></span>
+              <span class="file folder"><i></i><span>Invoices</span></span>
+              <span class="file folder"><i></i><span>Backups</span></span>
+              <span class="file"><i></i><span>Report.xlsx</span></span>
+              <span class="file"><i></i><span>Contract.docx</span></span>
+              <span class="file"><i></i><span>Readme.txt</span></span>
             </div>
           </div>
         </div>
@@ -519,11 +476,11 @@
         <div class="win win-3">
           <div class="win-bar">
             <span class="lights"><i></i><i></i><i></i></span>
-            <span class="win-title" data-en="Calculator">计算器</span>
+            <span class="win-title">Calculator</span>
             <span class="win-tools"></span>
           </div>
           <div class="calc">
-            <div class="calc-head" data-en="Standard">标准</div>
+            <div class="calc-head">Standard</div>
             <div class="calc-screen">1,024</div>
             <div class="calc-grid">
               <b>%</b><b>CE</b><b>C</b><b class="op">⌫</b>
@@ -537,37 +494,37 @@
 
         <div class="dock" aria-hidden="true">
           <i class="app-a"></i>
-          <i class="k"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="38" height="29" rx="7" fill="none" stroke="#7CB3EF" stroke-width="4"/><rect x="20" y="23" width="38" height="29" rx="7" fill="#101114" stroke="#DADCE1" stroke-width="4"/></svg></i>
+          <i class="k"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="38" height="29" rx="7" fill="none" stroke="#7CB3EF" stroke-width="4"></rect><rect x="20" y="23" width="38" height="29" rx="7" fill="#101114" stroke="#DADCE1" stroke-width="4"></rect></svg></i>
           <i class="app-b"></i>
           <i class="app-c"></i>
           <i class="app-d"></i>
         </div>
       </div>
-      <p class="stage-caption" data-en="A concept view: Windows app windows, Mac window controls, one Dock icon each. Real screenshots coming from the community.">示意图：Windows 程序的内容，Mac 的窗口控件，每个程序一个 Dock 图标。</p>
+      <p class="stage-caption">A concept view: Windows app windows, Mac window controls, one Dock icon each. Real screenshots coming from the community.</p>
     </div>
   </section>
 
   <section id="why" aria-labelledby="why-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="why-h" data-en="Not another remote desktop.">不再是一块「远程桌面」。</h2>
-        <p data-en="Remote desktop tools squeeze an entire Windows screen into one Mac window. kkguai does the opposite: it asks Windows for a single app, and gives that app its own native Mac window. Drag it, resize it, put it next to Mail — it behaves like any other app.">远程桌面工具会把一整块 Windows 屏幕塞进一个窗口；kkguai 反过来做：只向 Windows 要那一个程序，然后给它一个真正的 Mac 窗口。拖动、缩放、和邮件窗口并排，手感和本地应用一样。</p>
+        <h2 id="why-h">Not another remote desktop.</h2>
+        <p>Remote desktop tools squeeze an entire Windows screen into one Mac window. WindowBridge does the opposite: it asks Windows for a single app, and gives that app its own native Mac window. Drag it, resize it, put it next to Mail — it behaves like any other app.</p>
       </div>
 
       <div class="split">
         <div class="diagram">
-          <div class="diagram-label"><b data-en="Full-desktop streaming">整块桌面串流</b><span data-en="Microsoft Remote Desktop, VNC">微软远程桌面、VNC</span></div>
+          <div class="diagram-label"><b>Full-desktop streaming</b><span>Microsoft Remote Desktop, VNC</span></div>
           <div class="desk other">
             <div class="big-window">
               <div class="tinybar"></div>
               <div class="tinygrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <div class="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="lock"><span data-en="One big window · a desktop inside a desktop">一个大窗口 · 桌面套桌面</span></div>
+            <div class="lock"><span>One big window · a desktop inside a desktop</span></div>
           </div>
         </div>
         <div class="diagram">
-          <div class="diagram-label"><b>kkguai</b><span data-en="One native window per app">每个程序一个原生窗口</span></div>
+          <div class="diagram-label"><b>WindowBridge</b><span>One native window per app</span></div>
           <div class="desk kkg">
             <div class="mini-win mw1"><div class="mb"></div><div class="mc"><i></i><i></i><i></i></div></div>
             <div class="mini-win mw2"><div class="mb"></div><div class="mc"><i></i><i></i><i></i></div></div>
@@ -582,47 +539,47 @@
   <section aria-labelledby="feat-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="feat-h" data-en="The details that make it feel local.">让它「像本地应用」的那些细节。</h2>
-        <p data-en="RemoteApp itself is old technology. What makes kkguai usable every day is the work done on the Mac side.">RemoteApp 本身不是新技术。kkguai 花力气的地方，是让它在 Mac 上每天都能顺手用。</p>
+        <h2 id="feat-h">The details that make it feel local.</h2>
+        <p>RemoteApp itself is old technology. What makes WindowBridge usable every day is the work done on the Mac side.</p>
       </div>
       <div class="features">
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M9 9h6v6H9z"/></svg>
-          <h3 data-en="Retina, negotiated properly">Retina 是真的 2 倍</h3>
-          <p data-en="The session is negotiated at 200% and rendered at 2× pixels, with 1/2-point coordinate mapping. Text stays sharp next to native Mac UI.">会话按 200% 协商、按 2 倍像素渲染，坐标做 1/2 点映射。文字放在 Mac 原生界面旁边也不发虚。</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"></path><path d="M9 9h6v6H9z"></path></svg>
+          <h3>Retina, negotiated properly</h3>
+          <p>The session is negotiated at 200% and rendered at 2× pixels, with 1/2-point coordinate mapping. Text stays sharp next to native Mac UI.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M7 9h5M7 12h4M7 15h3"/><path d="M15 9h3v6h-3z"/></svg>
-          <h3 data-en="Your Mac input method">用 Mac 输入法打中文</h3>
-          <p data-en="Pinyin is composed on the Mac, the candidate window appears on the Mac, and finished characters are sent as Unicode — no double composition, no lost characters.">拼音在 Mac 上合成，候选框在 Mac 上弹出，选好的字以 Unicode 发过去。不会远端再合成一遍，也不会丢字。</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"></path><path d="M7 9h5M7 12h4M7 15h3"></path><path d="M15 9h3v6h-3z"></path></svg>
+          <h3>Your Mac input method</h3>
+          <p>Pinyin is composed on the Mac, the candidate window appears on the Mac, and finished characters are sent as Unicode — no double composition, no lost characters.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l6.5 16 1.8-6.2L19.5 11z"/><path d="M13 13l5 5"/></svg>
-          <h3 data-en="Cursors that tell the truth">光标跟着程序变</h3>
-          <p data-en="Text, links, resize edges: the cursor shape and its hotspot follow the Windows side, so a click lands where the cursor says it will.">文本、链接、窗口边缘，光标形状和热点都来自 Windows。看到的光标在哪，点下去就在哪。</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l6.5 16 1.8-6.2L19.5 11z"></path><path d="M13 13l5 5"></path></svg>
+          <h3>Cursors that tell the truth</h3>
+          <p>Text, links, resize edges: the cursor shape and its hotspot follow the Windows side, so a click lands where the cursor says it will.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>
-          <h3 data-en="Dragging done locally">拖动在本地完成</h3>
-          <p data-en="Move and resize happen on the Mac immediately; the new geometry is reported to the server when you let go. It doesn't lag behind your hand.">移动和缩放先在 Mac 本地完成，松手后才把新位置告诉远端。窗口不会拖在你手后面。</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"></path></svg>
+          <h3>Dragging done locally</h3>
+          <p>Move and resize happen on the Mac immediately; the new geometry is reported to the server when you let go. It doesn't lag behind your hand.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-          <h3 data-en="One Dock icon per app">每个程序自己进 Dock</h3>
-          <p data-en="Remote apps get their own Dock icon, so Spotlight, Launchpad and ⌘Tab treat them like anything else on your Mac. Windows 11-style Start menu included.">远端程序有自己的 Dock 图标，Spotlight、Launchpad、⌘Tab 里都能找到。还带一个 Windows 11 风格的开始菜单。</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+          <h3>One Dock icon per app</h3>
+          <p>Remote apps get their own Dock icon, so Spotlight, Launchpad and ⌘Tab treat them like anything else on your Mac. Windows 11-style Start menu included.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/><path d="M5 17h3"/></svg>
-          <h3 data-en="Multi-monitor aware">多显示器不用重配</h3>
-          <p data-en="Your Mac display layout is mirrored to the remote session, so windows can be dragged across screens the way you expect.">Mac 的显示器布局会同步给远端会话，窗口可以跨屏拖动，不用每次重新摆一遍。</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="9" rx="1.5"></rect><rect x="9" y="11" width="13" height="9" rx="1.5"></rect><path d="M5 17h3"></path></svg>
+          <h3>Multi-monitor aware</h3>
+          <p>Your Mac display layout is mirrored to the remote session, so windows can be dragged across screens the way you expect.</p>
         </div>
         <div class="feat wide">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h11M21 17h-1M4 12h3M13 12h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg>
           <div>
-            <h3 data-en="Per-app optimisation">每个程序自己的刷新方式</h3>
-            <p data-en="Each remote program gets its own refresh mode — Automatic, Smooth or Power saver. Players default to Smooth, note-takers to Power saver, and an always-on-top default survives reconnects.">视频播放器默认全速，后台窗口降到约 6 帧/秒，记事本这类再省到约 3 帧；还能让程序打开时保持最前面，重连后仍然记得。</p>
+            <h3>Per-app optimisation</h3>
+            <p>Each remote program gets its own refresh mode — Automatic, Smooth or Power saver. Players default to Smooth, note-takers to Power saver, and an always-on-top default survives reconnects.</p>
           </div>
-          <div class="modes"><span class="on">自动</span><span>流畅</span><span>省电</span></div>
+          <div class="modes"><span class="on">Automatic</span><span>Smooth</span><span>Power saver</span></div>
         </div>
       </div>
     </div>
@@ -631,29 +588,29 @@
   <section id="compare" aria-labelledby="cmp-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="cmp-h" data-en="The honest comparison.">和常见方案比一比。</h2>
-        <p data-en="Parallels gives you a Windows machine inside your Mac. kkguai assumes you already have one — and turns its apps into Mac windows for free.">Parallels 是在 Mac 里再造一台 Windows；kkguai 假设你已经有一台，只是免费把它的程序变成 Mac 窗口。</p>
+        <h2 id="cmp-h">The honest comparison.</h2>
+        <p>Parallels gives you a Windows machine inside your Mac. WindowBridge assumes you already have one — and turns its apps into Mac windows for free.</p>
       </div>
       <div class="table-wrap">
         <table>
-          <caption data-en="As of November 2026. Parallels Desktop requires a Windows licence on top of its own subscription; a Windows Pro licence is required to host RDP.">截至 2026 年 11 月。Parallels Desktop 的价格不含 Windows 授权；作为 RDP 主机需要 Windows 专业版。</caption>
+          <caption>As of November 2026. Parallels Desktop requires a Windows licence on top of its own subscription; a Windows Pro licence is required to host RDP.</caption>
           <thead>
             <tr>
               <th scope="col"></th>
-              <th scope="col" class="us">kkguai<span class="tagline" data-en="Free · open source">免费 · 开源</span></th>
-              <th scope="col">Parallels Desktop<span class="tagline" data-en="Coherence mode">Coherence 模式</span></th>
-              <th scope="col" data-en="Microsoft Windows App">微软 Windows App</th>
+              <th scope="col" class="us">WindowBridge<span class="tagline">Free · open source</span></th>
+              <th scope="col">Parallels Desktop<span class="tagline">Coherence mode</span></th>
+              <th scope="col">Microsoft Windows App</th>
               <th scope="col">UTM</th>
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row" data-en="One native window per app">每个程序一个原生窗口</th><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="no">✗</span> <span data-en="only full desktop">只有整块桌面</span></td><td><span class="no">✗</span></td></tr>
-            <tr><th scope="row" data-en="Virtual machine required">需要虚拟机</th><td class="us"><span class="yes" data-en="No">不用</span></td><td data-en="Yes">需要</td><td data-en="No">不用</td><td data-en="Yes">需要</td></tr>
-            <tr><th scope="row" data-en="Needs a Windows licence">需要 Windows 授权</th><td class="us" data-en="Your existing PC">用你已有的那台</td><td data-en="Yes">需要</td><td data-en="Yes, Pro for hosting">需要（专业版）</td><td data-en="Yes">需要</td></tr>
-            <tr><th scope="row" data-en="Retina rendering">Retina 清晰渲染</th><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-            <tr><th scope="row" data-en="Chinese input method">中文输入法</th><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-            <tr><th scope="row" data-en="Price">价格</th><td class="us price" data-en="Free">免费</td><td class="price" data-en="From $99/year">$99/年起</td><td class="price" data-en="Free">免费</td><td class="price" data-en="Free">免费</td></tr>
-            <tr><th scope="row" data-en="Open source">开源</th><td class="us"><span class="yes" data-en="MIT">MIT</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="yes" data-en="Apache-2.0">Apache-2.0</span></td></tr>
+            <tr><th scope="row">One native window per app</th><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="no">✗</span> <span>only full desktop</span></td><td><span class="no">✗</span></td></tr>
+            <tr><th scope="row">Virtual machine required</th><td class="us"><span class="yes">No</span></td><td>Yes</td><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Needs a Windows licence</th><td class="us">Your existing PC</td><td>Yes</td><td>Yes, Pro for hosting</td><td>Yes</td></tr>
+            <tr><th scope="row">Retina rendering</th><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><th scope="row">Chinese input method</th><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><th scope="row">Price</th><td class="us price">Free</td><td class="price">From $99/year</td><td class="price">Free</td><td class="price">Free</td></tr>
+            <tr><th scope="row">Open source</th><td class="us"><span class="yes">MIT</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="yes">Apache-2.0</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -663,38 +620,38 @@
   <section id="start" aria-labelledby="start-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="start-h" data-en="Three steps. About five minutes.">三步，大约五分钟。</h2>
-        <p data-en="You need a Windows 10 or 11 Pro PC that stays on, and a network path between the two machines — LAN, VPN or Tailscale all work.">需要一台开着的 Windows 10 / 11 专业版电脑，以及两台机器之间网络可达：局域网、VPN、Tailscale 都行。</p>
+        <h2 id="start-h">Three steps. About five minutes.</h2>
+        <p>You need a Windows 10 or 11 Pro PC that stays on, and a network path between the two machines — LAN, VPN or Tailscale all work.</p>
       </div>
       <div class="steps">
         <div class="step">
-          <h3 data-en="Turn on Remote Desktop on Windows">在 Windows 上打开远程桌面</h3>
-          <p data-en="Run these two lines in an administrator PowerShell, then import <code>enable-remoteapp.reg</code> from the release (administrator, required). <code>Windows Home cannot host RDP</code>.">在管理员 PowerShell 里运行下面两行，再导入 Release 里的 <code>enable-remoteapp.reg</code>（管理员权限，必需）。<code>Windows 家庭版不能做 RDP 主机</code>。</p>
+          <h3>Turn on Remote Desktop on Windows</h3>
+          <p>Run both commands in PowerShell as an administrator, then import <code>enable-remoteapp.reg</code> from the <a href="https://github.com/MadeBy19/WindowBridge/tree/main/remote">remote folder</a> and restart Windows. <code>Windows Home cannot host RDP</code>.</p>
         </div>
         <div class="step">
-          <h3 data-en="Install kkguai on the Mac">在 Mac 上装 kkguai</h3>
-          <p data-en="Download the .dmg, drag kkguai into Applications, and open it. Because the build is not notarized yet, run the xattr line once.">下载 .dmg，把 kkguai 拖进「应用程序」。发布包还没做 Apple 公证，首次打开前执行一次 xattr 那一行。</p>
+          <h3>Install WindowBridge on the Mac</h3>
+          <p>Open <code>kkguai-0.4.0-macos-arm64.dmg</code> and drag <code>kkguai.app</code> to Applications. This release is not notarized.</p>
         </div>
         <div class="step">
-          <h3 data-en="Connect and pick an app">连接，挑一个程序</h3>
-          <p data-en="Enter the Windows PC's address and account, then open apps from the Start menu. Each one gets its own Mac window and Dock icon.">填 Windows 电脑的地址和账号，从开始菜单里打开程序。每个程序都会有自己的 Mac 窗口和 Dock 图标。</p>
+          <h3>Connect and pick an app</h3>
+          <p>Enter the Windows PC's address and account, then open apps from the Start menu. Each one gets its own Mac window and Dock icon.</p>
         </div>
       </div>
 
       <div class="code-card">
-        <div class="code-head"><span class="file-name" data-en="Windows · Administrator PowerShell">Windows · 管理员 PowerShell</span>
-          <button class="copy-btn" type="button" data-copy="code-win" data-en="Copy">复制</button>
+        <div class="code-head"><span class="file-name">Windows · Administrator PowerShell</span>
+          <button class="copy-btn" type="button" data-copy="code-win">Copy</button>
         </div>
-        <pre id="code-win"><span class="c" data-en="# Enable Remote Desktop and allow it through the firewall"># 允许远程桌面，并放行防火墙（语言无关的规则组 ID）</span>
+        <pre id="code-win"><span class="c"># Enable Remote Desktop and allow it through the firewall</span>
 <span class="p">Set-ItemProperty</span> 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
 <span class="p">Enable-NetFirewallRule</span> -Group '@FirewallAPI.dll,-28752'</pre>
       </div>
 
       <div class="code-card">
         <div class="code-head"><span class="file-name">macOS · Terminal</span>
-          <button class="copy-btn" type="button" data-copy="code-mac" data-en="Copy">复制</button>
+          <button class="copy-btn" type="button" data-copy="code-mac">Copy</button>
         </div>
-        <pre id="code-mac"><span class="c" data-en="# Remove the quarantine flag once, before the first launch"># 首次打开前去掉隔离标记（只需一次）</span>
+        <pre id="code-mac"><span class="c"># Remove the quarantine flag once, before the first launch</span>
 <span class="p">xattr</span> -dr com.apple.quarantine /Applications/kkguai.app
 <span class="p">open</span> /Applications/kkguai.app</pre>
       </div>
@@ -704,36 +661,36 @@
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="faq-h" data-en="Questions, answered.">常见问题。</h2>
+        <h2 id="faq-h">Questions, answered.</h2>
       </div>
       <div class="faq">
         <details>
-          <summary><span data-en="Which Windows version do I need?">需要什么版本的 Windows？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="A Windows 10 or 11 Pro (or Enterprise) PC with Remote Desktop enabled. Windows Home cannot host an RDP session.">Windows 10 / 11 专业版（或企业版），并开启远程桌面。家庭版不能作为 RDP 主机。</div>
+          <summary><span>Which Windows version do I need?</span><span class="plus">+</span></summary>
+          <div class="answer">A Windows 10 or 11 Pro (or Enterprise) PC with Remote Desktop enabled. Windows Home cannot host an RDP session.</div>
         </details>
         <details>
-          <summary><span data-en="Does the Windows PC have to stay on?">Windows 电脑要一直开着吗？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="Yes. The apps run on that machine; kkguai only displays their windows and sends your input. If it sleeps or disconnects, the windows disappear.">要。程序本身运行在那台机器上，kkguai 只负责显示窗口和发送输入。那台电脑休眠或断网，窗口就会消失。</div>
+          <summary><span>Does the Windows PC have to stay on?</span><span class="plus">+</span></summary>
+          <div class="answer">Yes. The apps run on that machine; WindowBridge only displays their windows and sends your input. If it sleeps or disconnects, the windows disappear.</div>
         </details>
         <details>
-          <summary><span data-en="Can I use it outside my LAN?">不在同一个局域网能用吗？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="Yes. VPN, Tailscale or a port forward all work. We strongly recommend VPN or Tailscale instead of exposing port 3389 directly to the internet.">能。VPN、Tailscale、端口转发都可以。建议用 VPN 或 Tailscale，不要把 3389 直接暴露在公网。</div>
+          <summary><span>Can I use it outside my LAN?</span><span class="plus">+</span></summary>
+          <div class="answer">Yes. VPN, Tailscale or a port forward all work. We strongly recommend VPN or Tailscale instead of exposing port 3389 directly to the internet.</div>
         </details>
         <details>
-          <summary><span data-en="Why the xattr command on first launch?">为什么首次打开要执行 xattr？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="The release is ad-hoc signed but not notarized by Apple, so macOS quarantines it after download. Removing the quarantine flag takes one command, once per install.">发布包是 ad-hoc 签名，还没经过 Apple 公证，所以下载后 macOS 会隔离它。去掉隔离标记只需要一条命令，每次安装做一次。</div>
+          <summary><span>Why the xattr command on first launch?</span><span class="plus">+</span></summary>
+          <div class="answer">The release is ad-hoc signed but not notarized by Apple, so macOS quarantines it after download. Removing the quarantine flag takes one command, once per install.</div>
         </details>
         <details>
-          <summary><span data-en="How is this different from Parallels?">和 Parallels 有什么区别？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="Parallels runs a whole Windows virtual machine on your Mac and needs its own subscription plus a Windows licence. kkguai uses a Windows PC you already have, so it costs nothing and doesn't take RAM or CPU from the Mac. The trade-off: that PC must be reachable.">Parallels 在 Mac 里跑一整台 Windows 虚拟机，要买它的订阅，还要 Windows 授权；kkguai 用你已有的 Windows 电脑，不花钱，也不占 Mac 的内存和 CPU。代价是那台电脑必须在线、网络可达。</div>
+          <summary><span>How is this different from Parallels?</span><span class="plus">+</span></summary>
+          <div class="answer">Parallels runs a whole Windows virtual machine on your Mac and needs its own subscription plus a Windows licence. WindowBridge uses a Windows PC you already have, so it costs nothing and doesn't take RAM or CPU from the Mac. The trade-off: that PC must be reachable.</div>
         </details>
         <details>
-          <summary><span data-en="Does it work on Intel Macs?">Intel Mac 能用吗？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="The current release is Apple Silicon only. Intel Macs can build from source — see the repository's build section.">当前发布包只支持 Apple Silicon。Intel Mac 可以从源码构建，步骤见仓库的构建说明。</div>
+          <summary><span>Does it work on Intel Macs?</span><span class="plus">+</span></summary>
+          <div class="answer">The current release is Apple Silicon only. Intel Macs can build from source — see the repository's build section.</div>
         </details>
         <details>
-          <summary><span data-en="Is it secure?">安全吗？</span><span class="plus">+</span></summary>
-          <div class="answer" data-en="The connection is standard RDP and is encrypted in transit. Keep it on your LAN, a VPN or Tailscale, use a real account password, and don't expose RDP to the open internet.">连接走标准 RDP，传输加密。把它放在局域网、VPN 或 Tailscale 里，给 Windows 账号设一个真实密码，不要把 RDP 直接暴露到公网。</div>
+          <summary><span>Is it secure?</span><span class="plus">+</span></summary>
+          <div class="answer">The connection is standard RDP and is encrypted in transit. Keep it on your LAN, a VPN or Tailscale, use a real account password, and don't expose RDP to the open internet.</div>
         </details>
       </div>
     </div>
@@ -741,28 +698,28 @@
 
   <section class="final">
     <div class="wrap">
-      <h2 data-en="Your Windows PC is already the second Mac you needed.">你已有的 Windows 电脑，就是 Mac 缺的那一半。</h2>
-      <p data-en="Free, MIT-licensed, and small enough to read. If it saves you a Parallels subscription, a star is the best way to say thanks.">免费、MIT 开源，小到可以读完。如果它帮你省下了一个 Parallels 订阅，给个 star 就是最好的回报。</p>
+      <h2>Your Windows PC is already the second Mac you needed.</h2>
+      <p>Free, MIT-licensed, and small enough to read. If it saves you a Parallels subscription, a star is the best way to say thanks.</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://github.com/kkguai666/kkguai/releases/latest" data-en="Download kkguai">下载 kkguai</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/kkguai666/kkguai" data-en="Star on GitHub">GitHub 点 star</a>
+        <a class="btn btn-primary btn-lg" href="https://github.com/MadeBy19/WindowBridge/releases/latest">Download v0.4.0</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/MadeBy19/WindowBridge">Star on GitHub</a>
       </div>
     </div>
     <footer>
       <div class="wrap foot">
         <a class="brand" href="#top">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="11" width="39" height="30" rx="7" fill="none" stroke="#7CB3EF" stroke-width="3.5"/><rect x="20" y="23" width="39" height="30" rx="7" fill="#0A0A0B" stroke="#DADCE1" stroke-width="3.5"/><path d="M28 33h10M28 39h16" stroke="#DADCE1" stroke-width="3" stroke-linecap="round"/></svg>
-          kkguai
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="11" width="39" height="30" rx="7" fill="none" stroke="#7CB3EF" stroke-width="3.5"></rect><rect x="20" y="23" width="39" height="30" rx="7" fill="#0A0A0B" stroke="#DADCE1" stroke-width="3.5"></rect><path d="M28 33h10M28 39h16" stroke="#DADCE1" stroke-width="3" stroke-linecap="round"></path></svg>
+          WindowBridge
         </a>
-        <span data-en="MIT licensed · built on Pstsc">MIT 许可 · 基于 Pstsc</span>
+        <span>MIT licensed · built on Pstsc</span>
         <span class="spacer"></span>
-        <a href="https://github.com/kkguai666/kkguai" data-en="Repository">代码仓库</a>
-        <a href="https://github.com/kkguai666/kkguai/releases" data-en="Releases">版本发布</a>
-        <a href="https://github.com/kkguai666/kkguai/issues" data-en="Issues">问题反馈</a>
-        <a href="remoteapp-guide.html" data-en="RemoteApp guide">RemoteApp 指南</a>
-        <a href="vs-parallels.html" data-en="Comparison">方案对比</a>
-        <a href="faq.html" data-en="FAQ">常见问题</a>
-        <a href="troubleshooting.html" data-en="Troubleshooting">排障</a>
+        <a href="https://github.com/MadeBy19/WindowBridge">Repository</a>
+        <a href="https://github.com/MadeBy19/WindowBridge/releases">Releases</a>
+        <a href="https://github.com/MadeBy19/WindowBridge/issues">Issues</a>
+        <a href="remoteapp-guide.html">RemoteApp guide</a>
+        <a href="vs-parallels.html">Comparison</a>
+        <a href="faq.html">FAQ</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
       </div>
     </footer>
   </section>
@@ -818,5 +775,6 @@
     }
   })();
 </script>
-</body>
-</html>
+
+
+</body></html>

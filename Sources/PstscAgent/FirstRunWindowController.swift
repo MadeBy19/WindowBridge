@@ -17,7 +17,7 @@ final class FirstRunWindowController: NSWindowController {
     init() {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 660, height: 560),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = L("kkguai에 오신 것을 환영합니다")
+        window.title = L("WindowBridge에 오신 것을 환영합니다")
         window.center()
         super.init(window: window)
         build()
@@ -28,7 +28,7 @@ final class FirstRunWindowController: NSWindowController {
     private func build() {
         guard let window, let content = window.contentView else { return }
 
-        let title = NSTextField(labelWithString: L("kkguai에 오신 것을 환영합니다"))
+        let title = NSTextField(labelWithString: L("WindowBridge에 오신 것을 환영합니다"))
         title.font = .systemFont(ofSize: 24, weight: .semibold)
 
         let subtitle = NSTextField(labelWithString: L("다른 Windows PC의 프로그램을 맥의 독립된 창으로. 세 단계면 됩니다."))
@@ -59,8 +59,8 @@ final class FirstRunWindowController: NSWindowController {
         steps.addArrangedSubview(step(
             number: "3",
             title: L("연결되면 원격 프로그램이 Launchpad에 나타납니다"),
-            detail: L("각 원격 프로그램은 ~/Applications/kkguai에 런처가 생기고, ⌥Space로 원격 시작 메뉴를 열 수 있습니다."),
-            actions: [(L("连不上？先测一下"), #selector(diagnose))]))
+            detail: L("Spotlight로 Windows 앱을 실행하거나 ⌥Space로 원격 시작 메뉴를 여세요."),
+            actions: [(L("연결이 안 되나요? 먼저 테스트"), #selector(diagnose))]))
 
         let skip = NSButton(title: L("나중에"), target: self, action: #selector(skip))
         skip.bezelStyle = .rounded
@@ -166,25 +166,25 @@ final class FirstRunWindowController: NSWindowController {
     /// 这里让用户直接输入地址测一次，比让他去读排障文档快。
     @objc private func diagnose() {
         let alert = NSAlert()
-        alert.messageText = L("测一下能不能连上")
-        alert.informativeText = L("输入那台 Windows 的地址，点「测试」。这一步只检查 3389 端口通不通，不会登录。")
+        alert.messageText = L("연결 테스트")
+        alert.informativeText = L("그 Windows의 주소를 입력하고 「테스트」를 누르세요. 3389 포트가 열려 있는지만 확인하며 로그인하지는 않습니다.")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         field.placeholderString = "192.168.1.20"
         alert.accessoryView = field
-        alert.addButton(withTitle: L("测试"))
-        alert.addButton(withTitle: L("取消"))
+        alert.addButton(withTitle: L("테스트"))
+        alert.addButton(withTitle: L("취소"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         let host = field.stringValue.trimmingCharacters(in: .whitespaces)
         guard !host.isEmpty else { return }
 
         let result = NSAlert()
-        result.messageText = L("正在测试 %@ …", host)
-        result.addButton(withTitle: L("好"))
+        result.messageText = L("%@ 테스트 중…", host)
+        result.addButton(withTitle: L("확인"))
         // 结果要等探测回来，先显示一个进行中的对话框，回来再改文案。
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             self.probe(host: host) { ok, detail in
-                result.messageText = ok ? L("%@ 可以连上", host) : L("%@ 连不上", host)
+                result.messageText = ok ? L("%@ 에 연결할 수 있습니다", host) : L("%@ 에 연결할 수 없습니다", host)
                 result.informativeText = detail
             }
             result.runModal()
@@ -205,8 +205,8 @@ final class FirstRunWindowController: NSWindowController {
                 connection.cancel()
                 let ms = Int(Date().timeIntervalSince(start) * 1000)
                 completion(ok, ok
-                    ? L("3389 端口通了，%d ms。可以回去填地址和账号了。", Int32(ms))
-                    : L("3389 端口不通。确认地址没打错、那台电脑开着、防火墙放行 3389、并且已经运行过 enable-remoteapp.reg。"))
+                    ? L("3389 포트가 열려 있습니다, %d ms. 돌아가서 주소와 계정을 입력하세요.", Int32(ms))
+                    : L("3389 포트가 열려 있지 않습니다. 주소가 맞는지, 그 PC가 켜져 있는지, 방화벽이 3389를 허용하는지, enable-remoteapp.reg를 실행했는지 확인하세요."))
             }
         }
         connection.stateUpdateHandler = { state in
@@ -236,8 +236,8 @@ final class FirstRunWindowController: NSWindowController {
 
 enum FirstRun {
     static let completedKey = "firstRunCompleted"
-    static let siteURL = "https://kkguai666.github.io/kkguai"
-    static let repoURL = "https://github.com/kkguai666/kkguai"
+    static let siteURL = "https://madeby19.github.io/WindowBridge" + (UILanguage.current == .chinese ? "/zh" : "")
+    static let repoURL = "https://github.com/MadeBy19/WindowBridge"
 
     static var needed: Bool { !UserDefaults.standard.bool(forKey: completedKey) }
 }

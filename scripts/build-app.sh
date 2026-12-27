@@ -1,8 +1,8 @@
 #!/bin/bash
-# Builds kkguai.app (release) with its Dock icon and bundled FreeRDP/OpenSSL, and installs it to
+# Builds WindowBridge.app (release) with its Dock icon and bundled FreeRDP/OpenSSL, and installs it to
 # /Applications. Pin this app in the Dock instead of the bare PstscAgent binary: a bare binary
-# shows the generic "exec" icon whenever kkguai is not running.
-# 사용법: scripts/build-app.sh [--no-install]
+# shows the generic "exec" icon whenever WindowBridge is not running.
+# Usage: scripts/build-app.sh [--no-install]
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -13,7 +13,7 @@ deps="build/deps/freerdp"
 swift build -c release
 bin="$(swift build -c release --show-bin-path)"
 
-app="build/kkguai.app"
+app="build/WindowBridge.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin/PstscAgent" "$bin/PstscDockProxy" "$app/Contents/MacOS/"
@@ -45,8 +45,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key><string>kkguai</string>
-	<key>CFBundleDisplayName</key><string>kkguai</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleName</key><string>WindowBridge</string>
+	<key>CFBundleDisplayName</key><string>WindowBridge</string>
 	<key>CFBundleIdentifier</key><string>com.pstsc.agent</string>
 	<key>CFBundleExecutable</key><string>PstscAgent</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
@@ -69,6 +70,6 @@ codesign --force --sign "$SIGN_ID" "$frameworks"/*.dylib >/dev/null
 codesign --force --sign "$SIGN_ID" "$app" >/dev/null
 
 [ "${1:-}" = "--no-install" ] && { echo "Built: $app"; exit 0; }
-rm -rf "/Applications/kkguai.app"
-cp -R "$app" "/Applications/kkguai.app"
-echo "설치됨 / Installed / インストール完了: /Applications/kkguai.app"
+rm -rf "/Applications/WindowBridge.app"
+cp -R "$app" "/Applications/WindowBridge.app"
+echo "Installed: /Applications/WindowBridge.app"

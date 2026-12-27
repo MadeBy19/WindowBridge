@@ -1,18 +1,16 @@
 import Foundation
 
-/// The interface language, picked from the Mac's preferred languages (System Settings →
-/// General → Language & Region): Chinese, Korean, Japanese or English, falling back to English.
+/// English by default. An explicit app preference overrides the default.
 enum UILanguage {
     case chinese, korean, english, japanese
 
     static let current: UILanguage = {
-        for identifier in Locale.preferredLanguages {
-            if identifier.hasPrefix("zh") { return .chinese }
-            if identifier.hasPrefix("ko") { return .korean }
-            if identifier.hasPrefix("ja") { return .japanese }
-            if identifier.hasPrefix("en") { return .english }
+        switch UserDefaults.standard.string(forKey: "WindowBridgeLanguage") {
+        case "zh", "zh-Hans": return .chinese
+        case "ko": return .korean
+        case "ja": return .japanese
+        default: return .english
         }
-        return .english
     }()
 }
 
@@ -38,7 +36,7 @@ enum Translations {
 
     static let table: [String: (en: String, ja: String)] = [
         // Connect window
-        "kkguai — 원격 PC 연결": ("kkguai — Connect to Remote PC", "kkguai — リモート PC に接続"),
+        "WindowBridge — 원격 PC 연결": ("WindowBridge — Connect to a Windows PC", "WindowBridge — リモート PC に接続"),
         "원격 PC 주소": ("Remote PC address", "リモート PC のアドレス"),
         "사용자": ("User", "ユーザー"),
         "비밀번호": ("Password", "パスワード"),
@@ -82,7 +80,7 @@ enum Translations {
             "Mac のホームフォルダーをリモート PC と共有(「Mac」ドライブ)"),
         "실행하면 자동 연결 (키체인에 저장)": (
             "Connect Automatically at Launch (Saved in Keychain)", "起動時に自動接続(キーチェーンに保存)"),
-        "로그인 시 kkguai 열기": ("Open kkguai at Login", "ログイン時に kkguai を開く"),
+        "로그인 시 WindowBridge 열기": ("Open WindowBridge at Login", "ログイン時に WindowBridge を開く"),
         "Launchpad 앱 폴더 열기": ("Open Launchpad Apps Folder", "Launchpad 用アプリのフォルダーを開く"),
         "원격 PC 리소스 사용량…": ("Remote PC Resource Usage…", "リモート PC のリソース使用量…"),
         "원격 PC 리소스 사용량": ("Remote PC Resource Usage", "リモート PC のリソース使用量"),
@@ -104,7 +102,7 @@ enum Translations {
         // Feedback window
         "피드백 보내기…": ("Send Feedback…", "フィードバックを送る…"),
         "업데이트 확인…": ("Check for Updates…", "アップデートを確認…"),
-        "kkguai — 피드백 보내기": ("kkguai — Send Feedback", "kkguai — フィードバック"),
+        "WindowBridge — 피드백 보내기": ("WindowBridge — Send Feedback", "WindowBridge — フィードバック"),
         "불편한 점이나 원하는 기능을 알려 주세요. 모든 메시지를 읽습니다.":
             ("Tell us what is broken or what you want. Every message is read.",
              "不具合や欲しい機能を教えてください。すべて読んでいます。"),
@@ -120,7 +118,7 @@ enum Translations {
         "또는 %@ 로 직접 보내 주세요.": ("Or email %@ directly.", "または %@ へ直接お送りください。"),
         "응답을 받지 못했습니다.": ("No response from the server.", "サーバーから応答がありません。"),
         "연결 끊기": ("Disconnect", "切断"),
-        "kkguai 종료": ("Quit kkguai", "kkguai を終了"),
+        "WindowBridge 종료": ("Quit WindowBridge", "WindowBridge を終了"),
         "편집": ("Edit", "編集"),
         "잘라내기": ("Cut", "カット"),
         "복사": ("Copy", "コピー"),
@@ -130,7 +128,7 @@ enum Translations {
         "열린 원격 창 없음": ("No Open Remote Windows", "開いているリモートのウィンドウはありません"),
         "(제목 없음)": ("(Untitled)", "(タイトルなし)"),
         " (최소화됨)": (" (Minimized)", "(最小化)"),
-        "원격 PC 연결…": ("Connect to Remote PC…", "リモート PC に接続…"),
+        "원격 PC 연결…": ("Connect to a Windows PC…", "リモート PC に接続…"),
         "다시 연결하는 중… (취소)": ("Reconnecting… (Cancel)", "再接続中…(キャンセル)"),
 
         // Dialogs
@@ -152,9 +150,9 @@ enum Translations {
         "원격 PC가 앱 창 연결을 거부했습니다. 같은 계정이 PC 앞이나 다른 원격 데스크톱에서 로그인돼 있으면 로그아웃한 뒤 다시 연결하거나, 데스크톱 모드로 넘겨받으세요. 처음 쓰는 PC라면 enable-remoteapp.reg 적용 후 재시작하세요.": (
             "The remote PC refused the app-window connection. If the same account is signed in at the PC or from another remote desktop, sign out there and reconnect, or take it over in desktop mode. On a new PC, apply enable-remoteapp.reg and restart.",
             "リモート PC がアプリウィンドウ接続を拒否しました。同じアカウントが PC の前や別のリモートデスクトップでサインインしている場合は、サインアウトしてから再接続するか、デスクトップモードで引き継いでください。初めての PC では enable-remoteapp.reg を適用して再起動してください。"),
-        "이 원격 PC는 아직 kkguai 연결 준비가 되어 있지 않습니다. 저장소의 enable-remoteapp.reg를 원격 PC에서 실행하고 재시작한 뒤 다시 연결하세요.": (
-            "This remote PC isn't set up for kkguai yet. Run enable-remoteapp.reg from the repository on the remote PC, restart it, then connect again.",
-            "このリモート PC はまだ kkguai 接続の準備ができていません。リポジトリの enable-remoteapp.reg をリモート PC で実行し、再起動してから再接続してください。"),
+        "이 원격 PC는 아직 WindowBridge 연결 준비가 되어 있지 않습니다. 저장소의 enable-remoteapp.reg를 원격 PC에서 실행하고 재시작한 뒤 다시 연결하세요.": (
+            "This remote PC isn't set up for WindowBridge yet. Run enable-remoteapp.reg from the repository on the remote PC, restart it, then connect again.",
+            "このリモート PC はまだ WindowBridge 接続の準備ができていません。リポジトリの enable-remoteapp.reg をリモート PC で実行し、再起動してから再接続してください。"),
         "원격 PC에서 RemoteApp이 허용되어 있지 않습니다. enable-remoteapp.reg를 적용하세요.": (
             "RemoteApp isn't allowed on the remote PC. Apply enable-remoteapp.reg.",
             "リモート PC で RemoteApp が許可されていません。enable-remoteapp.reg を適用してください。"),
@@ -165,15 +163,15 @@ enum Translations {
             "Check the RemoteApp setting on the remote PC and the program path.",
             "リモート PC の RemoteApp の許可設定とプログラムのパスを確認してください。"),
         "로그인 항목을 바꾸지 못했습니다": ("Couldn't change the login item", "ログイン項目を変更できませんでした"),
-        "응용 프로그램 폴더의 kkguai.app으로 실행했을 때만 설정할 수 있습니다.\n%@": (
-            "This only works when kkguai runs as kkguai.app from the Applications folder.\n%@",
-            "アプリケーションフォルダーの kkguai.app として起動したときだけ設定できます。\n%@"),
+        "응용 프로그램 폴더의 WindowBridge.app으로 실행했을 때만 설정할 수 있습니다.\n%@": (
+            "To open WindowBridge at login, move it to Applications and launch it from there.\n%@",
+            "アプリケーションフォルダーの WindowBridge.app として起動したときだけ設定できます。\n%@"),
         "앱 창 모드로 연결된 상태에서만 측정할 수 있습니다.": (
             "Measuring works only while connected in app window mode.",
             "アプリウィンドウモードで接続しているときだけ測定できます。"),
-        "kkguai 연결 세션의 프로세스와 원격 데스크톱 서비스를 3초 동안 측정했습니다.": (
-            "Measured the processes of the kkguai session and the Remote Desktop service over 3 seconds.",
-            "kkguai の接続セッションのプロセスとリモートデスクトップサービスを 3 秒間測定しました。"),
+        "WindowBridge 연결 세션의 프로세스와 원격 데스크톱 서비스를 3초 동안 측정했습니다.": (
+            "Measured the processes of the WindowBridge session and the Remote Desktop service over 3 seconds.",
+            "WindowBridge の接続セッションのプロセスとリモートデスクトップサービスを 3 秒間測定しました。"),
         "원격 프로그램 실행": ("Run Remote Program", "リモートのプログラムを実行"),
         "원격 PC에 있는 실행 파일의 전체 경로를 입력하세요.": (
             "Enter the full path of the program on the remote PC.",
@@ -197,14 +195,14 @@ enum Translations {
         "원격 PC의 기존 세션을 로그아웃할까요?": (
             "Sign out the existing session on the remote PC?", "リモート PC の既存セッションをサインアウトしますか?"),
         "원격 PC의 기존 세션을 화면에 띄웁니다. 저장할 것을 저장한 뒤 시작 → 로그아웃을 누르면 앱 창 모드로 다시 연결합니다. 로그아웃하면 그 세션의 프로그램은 모두 닫힙니다.": (
-            "kkguai shows the existing session on the remote PC. Save your work and choose Start → Sign out; kkguai then reconnects in app mode. Signing out closes every program in that session.",
+            "WindowBridge shows the existing session on the remote PC. Save your work and choose Start → Sign out; WindowBridge then reconnects in app mode. Signing out closes every program in that session.",
             "リモート PC の既存セッションを表示します。保存してからスタート → サインアウトを選ぶと、アプリウィンドウモードで再接続します。サインアウトするとそのセッションのプログラムはすべて閉じます。"),
         "계속": ("Continue", "続行"),
         "기존 세션을 로그아웃하지 못했습니다. 원격 PC에서 직접 로그아웃한 뒤 다시 연결하세요.": (
             "Couldn't sign out the existing session. Sign out on the remote PC yourself, then connect again.",
             "既存セッションをサインアウトできませんでした。リモート PC で直接サインアウトしてから再接続してください。"),
         "원격 화면에서 저장할 것을 저장한 뒤 시작 → 로그아웃을 누르세요. 로그아웃되면 앱 창 모드로 자동 연결합니다.": (
-            "Save your work on the remote screen, then choose Start → Sign out. kkguai reconnects in app mode once you're signed out.",
+            "Save your work on the remote screen, then choose Start → Sign out. WindowBridge reconnects in app mode once you're signed out.",
             "リモート画面で必要なものを保存してから、スタート → サインアウトを選んでください。サインアウトするとアプリウィンドウモードで自動接続します。"),
         "다른 PC로 연결…": ("Connect to Another PC…", "別の PC に接続…"),
         "연결을 누르면 지금 연결이 끊기고 새 PC로 연결합니다.": (
@@ -236,7 +234,7 @@ enum Translations {
         "원격 PC에 연결할 수 없습니다": ("Can't reach the remote PC", "リモートPCに接続できません"),
         "시작 메뉴 열기 (⌥Space)": ("Open Start Menu (⌥Space)", "スタートメニューを開く (⌥Space)"),
         "지금 다시 연결": ("Reconnect Now", "今すぐ再接続"),
-        "kkguai 열기": ("Open kkguai", "kkguaiを開く"),
+        "WindowBridge 열기": ("Open WindowBridge", "WindowBridgeを開く"),
         "연결됨 · %d ms": ("Connected · %d ms", "接続済み · %d ms"),
         "원격 PC 도달 가능 · %d ms": ("Remote PC reachable · %d ms", "リモートPC応答あり · %d ms"),
         "연결되지 않음": ("Not connected", "未接続"),
@@ -279,21 +277,21 @@ enum Translations {
         "열 때 항상 위에 두기": ("Keep on top when opened", "開いたとき常に最前面"),
         "기본값으로 되돌리기": ("Reset to defaults", "既定値に戻す"),
         // First run
-        "kkguai에 오신 것을 환영합니다": ("Welcome to kkguai", "kkguaiへようこそ"),
-        "다른 Windows PC의 프로그램을 맥의 독립된 창으로. 세 단계면 됩니다.": ("Turn programs on another Windows PC into separate Mac windows. Three steps.", "別の Windows PC のプログラムを Mac の独立したウィンドウに。3ステップで完了。"),
+        "WindowBridge에 오신 것을 환영합니다": ("Welcome to WindowBridge", "WindowBridgeへようこそ"),
+        "다른 Windows PC의 프로그램을 맥의 독립된 창으로. 세 단계면 됩니다.": ("Open Windows apps in their own Mac windows in three steps.", "別の Windows PC のプログラムを Mac の独立したウィンドウに。3ステップで完了。"),
         "그 Windows PC에서 RemoteApp 켜기": ("Turn on RemoteApp on that Windows PC", "その Windows PC で RemoteApp を有効にする"),
         "Windows 10/11 Pro, Enterprise 또는 Server가 필요합니다. Home은 안 됩니다. enable-remoteapp.reg를 실행한 뒤 한 번 재시작하세요.": ("Needs Windows 10/11 Pro, Enterprise or Server - Home won't work. Run enable-remoteapp.reg, then restart once.", "Windows 10/11 Pro、Enterprise または Server が必要です(Home は不可)。enable-remoteapp.reg を実行してから一度再起動してください。"),
         "enable-remoteapp.reg 내려받기": ("Download enable-remoteapp.reg", "enable-remoteapp.reg をダウンロード"),
         "그림 가이드 보기": ("Open the illustrated guide", "図解ガイドを見る"),
-        "돌아와서 그 PC의 주소와 계정 입력": ("Come back and enter that PC's address and account", "戻ってきてその PC のアドレスとアカウントを入力"),
+        "돌아와서 그 PC의 주소와 계정 입력": ("Enter the PC address and your Windows credentials", "戻ってきてその PC のアドレスとアカウントを入力"),
         "주소는 그 Windows의 LAN IP입니다(예: 192.168.1.20). 두 기기가 같은 네트워크에 있거나 VPN으로 연결돼 있어야 합니다.": ("The address is that Windows PC's LAN IP (e.g. 192.168.1.20). Both machines must share a network, or be joined by VPN.", "アドレスはその Windows の LAN IP です(例: 192.168.1.20)。2 台が同じネットワークにあるか、VPN でつながっている必要があります。"),
         "연결되면 원격 프로그램이 Launchpad에 나타납니다": ("Once connected, remote programs appear in Launchpad", "接続すると、リモートプログラムが Launchpad に表示されます"),
-        "각 원격 프로그램은 ~/Applications/kkguai에 런처가 생기고, ⌥Space로 원격 시작 메뉴를 열 수 있습니다.": ("Each remote program gets a launcher in ~/Applications/kkguai, and ⌥Space opens the remote Start menu.", "各リモートプログラムは ~/Applications/kkguai にランチャーが作られ、⌥Space でリモートのスタートメニューを開けます。"),
+        "Spotlight로 Windows 앱을 실행하거나 ⌥Space로 원격 시작 메뉴를 여세요.": ("Use Spotlight to open a Windows app or press ⌥Space to browse the remote Start menu.", "Spotlight から Windows アプリを起動するか、⌥Space でリモートのスタートメニューを開けます。"),
         "연결 시작": ("Start Connecting", "接続を開始"),
         "그 PC의 주소를 모르시나요?": ("Don't know that PC's address?", "その PC のアドレスがわかりませんか?"),
-        "'연결 시작' 후 연결 창에서 '네트워크에서 찾기'를 누르면 같은 네트워크에서 3389 포트가 열린 PC를 찾습니다.": ("After Start Connecting, press Find on Network in the connect window; it scans the local network for PCs with port 3389 open.", "「接続を開始」の後、接続ウィンドウの「ネットワークで探す」を押すと、同じネットワークで 3389 番ポートが開いている PC を探します。"),
-        "네트워크가 끊겼습니다. 자동으로 다시 연결합니다. 그 PC가 켜져 있고 같은 네트워크에 있는지 확인하세요.": ("The network dropped; reconnecting automatically. Check that the PC is on and on the same network.", "ネットワークが切断されました。自動で再接続します。その PC が起動していて同じネットワークにあるか確認してください。"),
-        "비밀번호 또는 계정이 맞지 않습니다. 다시 입력하세요. Windows 비밀번호를 바꿨다면 여기도 함께 바꿔야 합니다.": ("Wrong password or account. Enter it again; if you changed the Windows password, update it here too.", "パスワードまたはアカウントが違います。もう一度入力してください。Windows のパスワードを変更した場合はここも変更が必要です。"),
+        "'연결 시작' 후 연결 창에서 '네트워크에서 찾기'를 누르면 같은 네트워크에서 3389 포트가 열린 PC를 찾습니다.": ("Click Start Connecting, then Find on Network to look for nearby PCs with port 3389 open.", "「接続を開始」の後、接続ウィンドウの「ネットワークで探す」を押すと、同じネットワークで 3389 番ポートが開いている PC を探します。"),
+        "네트워크가 끊겼습니다. 자동으로 다시 연결합니다. 그 PC가 켜져 있고 같은 네트워크에 있는지 확인하세요.": ("Connection lost. Reconnecting automatically… Make sure the PC is on and reachable.", "ネットワークが切断されました。自動で再接続します。その PC が起動していて同じネットワークにあるか確認してください。"),
+        "비밀번호 또는 계정이 맞지 않습니다. 다시 입력하세요. Windows 비밀번호를 바꿨다면 여기도 함께 바꿔야 합니다.": ("Check your username and password. If you changed your Windows password, enter the new one here.", "パスワードまたはアカウントが違います。もう一度入力してください。Windows のパスワードを変更した場合はここも変更が必要です。"),
         "그 PC의 세션이 로그아웃되었습니다. 연결을 다시 만드는 중입니다.": ("The session on that PC was signed out; re-establishing the connection.", "その PC のセッションがログオフされました。接続を作り直しています。"),
         "그 PC가 연결을 끊었습니다. 누군가 그 PC 앞에서 로그인했거나 다른 기기가 이 세션을 가져갔을 수 있습니다.": ("That PC ended the connection: someone may have signed in at it, or another device took over the session.", "その PC が接続を切断しました。誰かがその PC の前でログインしたか、別の端末がこのセッションを引き継いだ可能性があります。"),
         "연결이 끊어졌습니다.": ("Disconnected.", "接続が切断されました。"),
@@ -309,10 +307,14 @@ enum Translations {
         "그 Windows의 주소를 입력하고 「테스트」를 누르세요. 3389 포트가 열려 있는지만 확인하며 로그인하지는 않습니다.": ("Enter that Windows PC's address and press Test. This only checks whether port 3389 is open; it does not sign in.", "その Windows のアドレスを入力して「テスト」を押してください。3389 番ポートが開いているかだけを確認し、ログインはしません。"),
         "테스트": ("Test", "テスト"),
         "%@ 테스트 중…": ("Testing %@…", "%@ をテスト中…"),
-        "好": ("OK", "OK"),
+        "WindowBridge 정보": ("About WindowBridge", "WindowBridge について"),
+        "WindowBridge 도움말": ("WindowBridge Help", "WindowBridge ヘルプ"),
+        "나중에": ("Later", "後で"),
+        "네트워크에서 찾기": ("Find on Network", "ネットワークで探す"),
+        "확인": ("OK", "OK"),
         "%@ 에 연결할 수 있습니다": ("Can reach %@", "%@ に接続できます"),
         "%@ 에 연결할 수 없습니다": ("Cannot reach %@", "%@ に接続できません"),
-        "3389 포트가 열려 있습니다, %d ms. 돌아가서 주소와 계정을 입력하세요.": ("Port 3389 is open, %d ms. Go back and enter the address and account.", "3389 番ポートが開いています(%d ms)。戻ってアドレスとアカウントを入力してください。"),
+        "3389 포트가 열려 있습니다, %d ms. 돌아가서 주소와 계정을 입력하세요.": ("Port 3389 responded in %d ms. Enter the PC address and your Windows credentials to connect.", "3389 番ポートが開いています(%d ms)。戻ってアドレスとアカウントを入力してください。"),
         "3389 포트가 열려 있지 않습니다. 주소가 맞는지, 그 PC가 켜져 있는지, 방화벽이 3389를 허용하는지, enable-remoteapp.reg를 실행했는지 확인하세요.": ("Port 3389 is not reachable. Check the address, that the PC is on, that the firewall allows 3389, and that enable-remoteapp.reg has been run.", "3389 番ポートに到達できません。アドレスが正しいか、PC が起動しているか、ファイアウォールが 3389 を許可しているか、enable-remoteapp.reg を実行したかを確認してください。"),
     ]
 }
@@ -322,7 +324,7 @@ enum Chinese {
     static var allKeys: [String] { Array(table.keys) }
 
     static let table: [String: String] = [
-        "kkguai — 원격 PC 연결": "kkguai — 连接到远程电脑",
+        "WindowBridge — 원격 PC 연결": "WindowBridge — 连接到远程电脑",
         "시작 메뉴 (어디서나 ⌥Space)": "开始菜单（任意位置 ⌥Space）",
         "다음 원격 창 (⌥`)": "下一个远程窗口（⌥`）",
         "원격 PC 주소": "远程电脑地址",
@@ -351,7 +353,7 @@ enum Chinese {
         "경로로 원격 프로그램 실행…": "按路径运行远程程序…",
         "Mac 홈 폴더를 원격 PC와 공유 ('Mac' 드라이브)": "与远程电脑共享 Mac 个人文件夹（「Mac」驱动器）",
         "실행하면 자동 연결 (키체인에 저장)": "启动时自动连接（保存在钥匙串）",
-        "로그인 시 kkguai 열기": "登录时打开 kkguai",
+        "로그인 시 WindowBridge 열기": "登录时打开 WindowBridge",
         "Launchpad 앱 폴더 열기": "打开 Launchpad 应用文件夹",
         "원격 PC 리소스 사용량…": "远程电脑资源占用…",
         "원격 PC 리소스 사용량": "远程电脑资源占用",
@@ -371,7 +373,7 @@ enum Chinese {
         "설치 파일을 확인하지 못했습니다.": "更新文件的签名校验没有通过。",
         "피드백 보내기…": "发送反馈…",
         "업데이트 확인…": "检查更新…",
-        "kkguai — 피드백 보내기": "kkguai — 发送反馈",
+        "WindowBridge — 피드백 보내기": "WindowBridge — 发送反馈",
         "불편한 점이나 원하는 기능을 알려 주세요. 모든 메시지를 읽습니다.": "告诉我们哪里不好用，或你希望有什么功能。每条消息都会看。",
         "답장 받을 이메일 (선택)": "接收回复的邮箱（选填）",
         "앱 버전, macOS 버전, 언어만 함께 전송됩니다.": "只会附带 App 版本、macOS 版本和界面语言。",
@@ -384,7 +386,7 @@ enum Chinese {
         "또는 %@ 로 직접 보내 주세요.": "或直接发邮件到 %@。",
         "응답을 받지 못했습니다.": "服务器没有响应。",
         "연결 끊기": "断开连接",
-        "kkguai 종료": "退出 kkguai",
+        "WindowBridge 종료": "退出 WindowBridge",
         "편집": "编辑",
         "잘라내기": "剪切",
         "복사": "拷贝",
@@ -407,14 +409,14 @@ enum Chinese {
         "프로그램을 실행하지 못했습니다": "无法启动程序",
         "%@\n오류 코드: %d\n%@": "%@\n错误代码：%d\n%@",
         "원격 PC가 앱 창 연결을 거부했습니다. 같은 계정이 PC 앞이나 다른 원격 데스크톱에서 로그인돼 있으면 로그아웃한 뒤 다시 연결하거나, 데스크톱 모드로 넘겨받으세요. 처음 쓰는 PC라면 enable-remoteapp.reg 적용 후 재시작하세요.": "远程电脑拒绝了应用窗口连接。如果同一账户已在电脑前或另一个远程桌面登录，请先在那里注销再连接，或用桌面模式接管。如果是在一台新电脑上使用，请先应用 enable-remoteapp.reg 并重启。",
-        "이 원격 PC는 아직 kkguai 연결 준비가 되어 있지 않습니다. 저장소의 enable-remoteapp.reg를 원격 PC에서 실행하고 재시작한 뒤 다시 연결하세요.": "这台远程电脑还没有为 kkguai 做好准备。请在远程电脑上运行仓库里的 enable-remoteapp.reg，重启后再连接。",
+        "이 원격 PC는 아직 WindowBridge 연결 준비가 되어 있지 않습니다. 저장소의 enable-remoteapp.reg를 원격 PC에서 실행하고 재시작한 뒤 다시 연결하세요.": "这台远程电脑还没有为 WindowBridge 做好准备。请在远程电脑上运行仓库里的 enable-remoteapp.reg，重启后再连接。",
         "원격 PC에서 RemoteApp이 허용되어 있지 않습니다. enable-remoteapp.reg를 적용하세요.": "远程电脑没有允许 RemoteApp。请应用 enable-remoteapp.reg。",
         "원격 PC에서 그 경로의 프로그램을 찾지 못했습니다.": "在远程电脑上的该路径没有找到程序。",
         "원격 PC에서 RemoteApp 허용 설정과 프로그램 경로를 확인하세요.": "请检查远程电脑的 RemoteApp 设置和程序路径。",
         "로그인 항목을 바꾸지 못했습니다": "无法修改登录项",
-        "응용 프로그램 폴더의 kkguai.app으로 실행했을 때만 설정할 수 있습니다.\n%@": "只有在「应用程序」文件夹里以 kkguai.app 运行时才能设置。\n%@",
+        "응용 프로그램 폴더의 WindowBridge.app으로 실행했을 때만 설정할 수 있습니다.\n%@": "只有在「应用程序」文件夹里以 WindowBridge.app 运行时才能设置。\n%@",
         "앱 창 모드로 연결된 상태에서만 측정할 수 있습니다.": "只有在应用窗口模式下连接时才能测量。",
-        "kkguai 연결 세션의 프로세스와 원격 데스크톱 서비스를 3초 동안 측정했습니다.": "已对 kkguai 连接会话的进程和远程桌面服务测量了 3 秒。",
+        "WindowBridge 연결 세션의 프로세스와 원격 데스크톱 서비스를 3초 동안 측정했습니다.": "已对 WindowBridge 连接会话的进程和远程桌面服务测量了 3 秒。",
         "원격 프로그램 실행": "运行远程程序",
         "원격 PC에 있는 실행 파일의 전체 경로를 입력하세요.": "请输入远程电脑上程序可执行文件的完整路径。",
         "Windows 데스크톱": "Windows 桌面",
@@ -429,10 +431,10 @@ enum Chinese {
         "원격 PC에서 앱 목록을 받아오는 중입니다… %d%%": "正在从远程电脑获取应用列表… %d%%",
         "기존 세션 로그아웃 후 연결": "注销现有会话后连接",
         "원격 PC의 기존 세션을 로그아웃할까요?": "要注销远程电脑上的现有会话吗？",
-        "원격 PC의 기존 세션을 화면에 띄웁니다. 저장할 것을 저장한 뒤 시작 → 로그아웃을 누르면 앱 창 모드로 다시 연결합니다. 로그아웃하면 그 세션의 프로그램은 모두 닫힙니다.": "kkguai 会把远程电脑上的现有会话显示出来。保存好工作后选择「开始 → 注销」，kkguai 会重新以应用窗口模式连接。注销会关闭该会话里的所有程序。",
+        "원격 PC의 기존 세션을 화면에 띄웁니다. 저장할 것을 저장한 뒤 시작 → 로그아웃을 누르면 앱 창 모드로 다시 연결합니다. 로그아웃하면 그 세션의 프로그램은 모두 닫힙니다.": "WindowBridge 会把远程电脑上的现有会话显示出来。保存好工作后选择「开始 → 注销」，WindowBridge 会重新以应用窗口模式连接。注销会关闭该会话里的所有程序。",
         "계속": "继续",
         "기존 세션을 로그아웃하지 못했습니다. 원격 PC에서 직접 로그아웃한 뒤 다시 연결하세요.": "无法注销现有会话。请在远程电脑上手动注销后再连接。",
-        "원격 화면에서 저장할 것을 저장한 뒤 시작 → 로그아웃을 누르세요. 로그아웃되면 앱 창 모드로 자동 연결합니다.": "在远程画面上保存好工作，然后选择「开始 → 注销」。注销后 kkguai 会自动以应用窗口模式重连。",
+        "원격 화면에서 저장할 것을 저장한 뒤 시작 → 로그아웃을 누르세요. 로그아웃되면 앱 창 모드로 자동 연결합니다.": "在远程画面上保存好工作，然后选择「开始 → 注销」。注销后 WindowBridge 会自动以应用窗口模式重连。",
         "다른 PC로 연결…": "连接另一台电脑…",
         "연결을 누르면 지금 연결이 끊기고 새 PC로 연결합니다.": "点击「连接」会断开当前连接，并连接到新的电脑。",
         "원격 PC에 연결하는 중입니다…": "正在连接远程电脑…",
@@ -451,7 +453,7 @@ enum Chinese {
         "원격 PC에 연결할 수 없습니다": "无法连接远程电脑",
         "시작 메뉴 열기 (⌥Space)": "打开开始菜单（⌥Space）",
         "지금 다시 연결": "立即重新连接",
-        "kkguai 열기": "打开 kkguai",
+        "WindowBridge 열기": "打开 WindowBridge",
         "연결됨 · %d ms": "已连接 · %d ms",
         "원격 PC 도달 가능 · %d ms": "远程电脑可达 · %d ms",
         "연결되지 않음": "未连接",
@@ -489,7 +491,7 @@ enum Chinese {
         "열 때 항상 위에 두기": "打开时保持最前面",
         "기본값으로 되돌리기": "恢复默认",
         // First run
-        "kkguai에 오신 것을 환영합니다": "欢迎使用 kkguai",
+        "WindowBridge에 오신 것을 환영합니다": "欢迎使用 WindowBridge",
         "다른 Windows PC의 프로그램을 맥의 독립된 창으로. 세 단계면 됩니다.": "把另一台 Windows 电脑上的程序，变成 Mac 上的独立窗口。三步就能用上。",
         "그 Windows PC에서 RemoteApp 켜기": "在那台 Windows 上开启 RemoteApp",
         "Windows 10/11 Pro, Enterprise 또는 Server가 필요합니다. Home은 안 됩니다. enable-remoteapp.reg를 실행한 뒤 한 번 재시작하세요.": "需要 Windows 10/11 专业版、企业版或 Server，家庭版不行。运行 enable-remoteapp.reg 后重启一次。",
@@ -498,7 +500,7 @@ enum Chinese {
         "돌아와서 그 PC의 주소와 계정 입력": "回到这里，填那台电脑的地址和账号",
         "주소는 그 Windows의 LAN IP입니다(예: 192.168.1.20). 두 기기가 같은 네트워크에 있거나 VPN으로 연결돼 있어야 합니다.": "地址就是那台 Windows 的局域网 IP，比如 192.168.1.20。两台机器要在同一个网络里，或者已经通了 VPN。",
         "연결되면 원격 프로그램이 Launchpad에 나타납니다": "连上之后，远程程序会出现在 Launchpad",
-        "각 원격 프로그램은 ~/Applications/kkguai에 런처가 생기고, ⌥Space로 원격 시작 메뉴를 열 수 있습니다.": "每个远程程序都会在 ~/Applications/kkguai 里有一个启动器，也可以按 ⌥Space 打开远程开始菜单。",
+        "Spotlight로 Windows 앱을 실행하거나 ⌥Space로 원격 시작 메뉴를 여세요.": "用 Spotlight 启动 Windows 应用，或按 ⌥Space 打开远程开始菜单。",
         "연결 시작": "开始连接",
         "그 PC의 주소를 모르시나요?": "不知道那台电脑的地址？",
         "'연결 시작' 후 연결 창에서 '네트워크에서 찾기'를 누르면 같은 네트워크에서 3389 포트가 열린 PC를 찾습니다.": "点「开始连接」后，在连接窗口里点「在网络中查找」，它会扫描同一网络里开着 3389 端口的电脑。",
@@ -519,7 +521,11 @@ enum Chinese {
         "그 Windows의 주소를 입력하고 「테스트」를 누르세요. 3389 포트가 열려 있는지만 확인하며 로그인하지는 않습니다.": "输入那台 Windows 的地址，点「测试」。这一步只检查 3389 端口通不通，不会登录。",
         "테스트": "测试",
         "%@ 테스트 중…": "正在测试 %@ …",
-        "好": "好",
+        "WindowBridge 정보": "关于 WindowBridge",
+        "WindowBridge 도움말": "WindowBridge 帮助",
+        "나중에": "稍后",
+        "네트워크에서 찾기": "在网络中查找",
+        "확인": "好",
         "%@ 에 연결할 수 있습니다": "%@ 可以连上",
         "%@ 에 연결할 수 없습니다": "%@ 连不上",
         "3389 포트가 열려 있습니다, %d ms. 돌아가서 주소와 계정을 입력하세요.": "3389 端口通了，%d ms。可以回去填地址和账号了。",

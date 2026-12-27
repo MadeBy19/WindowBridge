@@ -155,7 +155,7 @@ final class AppCatalog {
     $lines = @()
     $lines += "measured: " + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss') + "  session: $sid  logical CPUs: $cores"
     $lines += "PC CPU: $sysCpu% -> $sysCpu2%   PC memory: $($totalMB - $freeMB) / $totalMB MB used"
-    $lines += "Pstsc session + TermService: CPU $sumCpu%  memory $sumMem MB  ($($rows.Count) processes)"
+    $lines += "WindowBridge session + TermService: CPU $sumCpu%  memory $sumMem MB  ($($rows.Count) processes)"
     $lines += ""
     $lines += ($rows | Format-Table -AutoSize | Out-String -Width 200).TrimEnd()
     [IO.File]::WriteAllText('\\tsclient\pstsc\resources.txt', ($lines -join "`r`n"), (New-Object Text.UTF8Encoding $false))

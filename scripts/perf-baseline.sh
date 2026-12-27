@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_NAME="PstscAgent"
-APP_BIN="$ROOT/build/kkguai.app/Contents/MacOS/$APP_NAME"
+APP_BIN="$ROOT/build/WindowBridge.app/Contents/MacOS/$APP_NAME"
 LOG="$ROOT/build/perf-baseline.log"
 DURATION="${1:-90}"
 
@@ -15,7 +15,7 @@ usage() {
 
   秒数        采样时长，默认 90 秒
 
-脚本会以 PSTSC_STATS=1 直接启动 build/kkguai.app/Contents/MacOS/PstscAgent，
+脚本会以 PSTSC_STATS=1 直接启动 build/WindowBridge.app/Contents/MacOS/PstscAgent，
 stdout/stderr 写入 build/perf-baseline.log（旧日志备份为 perf-baseline.log.bak）。
 结束时先 TERM（2 秒后 KILL）停止进程，打印 [stats] 行并汇总最后 10 行的平均值。
 EOF

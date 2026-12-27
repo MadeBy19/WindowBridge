@@ -26,7 +26,7 @@ enum Diagnostics {
         handle.seekToEndOfFile()
         dup2(handle.fileDescriptor, STDERR_FILENO)
         setvbuf(stderr, nil, _IONBF, 0)
-        fputs("\n--- kkguai \(appVersion) (\(appBuild)) ---\n", stderr)
+        fputs("\n--- WindowBridge \(appVersion) (\(appBuild)) ---\n", stderr)
     }
 
     static var appVersion: String {
@@ -40,7 +40,7 @@ enum Diagnostics {
     /// A plain-text report: no credentials, no keychain data, no remote screen contents.
     static func snapshot(extra: [String: String] = [:]) -> String {
         var lines: [String] = []
-        lines.append("kkguai diagnostics")
+        lines.append("WindowBridge diagnostics")
         lines.append("Generated: \(ISO8601DateFormatter().string(from: Date()))")
         lines.append("App: \(appVersion) (\(appBuild))")
         lines.append("macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)")
@@ -82,7 +82,7 @@ enum Diagnostics {
         let manager = FileManager.default
         let stamp = ISO8601DateFormatter().string(from: Date())
             .replacingOccurrences(of: ":", with: "-")
-        let name = "kkguai-diagnostics-\(stamp)"
+        let name = "WindowBridge-diagnostics-\(stamp)"
         let folder = manager.temporaryDirectory.appendingPathComponent(name, isDirectory: true)
         try? manager.removeItem(at: folder)
         guard (try? manager.createDirectory(at: folder, withIntermediateDirectories: true)) != nil else { return nil }

@@ -45,7 +45,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         case .idle:
             button.contentTintColor = .secondaryLabelColor
             button.title = ""
-            button.toolTip = "kkguai"
+            button.toolTip = "WindowBridge"
         }
     }
 }

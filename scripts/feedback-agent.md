@@ -1,4 +1,4 @@
-# kkguai 反馈处理（每小时无人值守）
+# WindowBridge 反馈处理（每小时无人值守）
 
 你是在后台被脚本启动的一次性会话，没有人在旁边看。用中文汇报，结果写进日志。
 
@@ -23,7 +23,7 @@
 - 版本号：`scripts/build-app.sh` 里 `CFBundleShortVersionString` 的 patch +1，`CFBundleVersion` +1。
 - `./scripts/build-app.sh && ./scripts/package-release.sh <version>`
 - 验证：`hdiutil attach` 挂载 DMG，`codesign --verify --deep --strict` 通过，确认 app 存在，再 `hdiutil detach`。
-- 发版用 `gh api repos/kkguai666/kkguai/releases --input <json>`（`gh release create` 会因 workflow scope 报错），然后 `gh release upload v<version> -R kkguai666/kkguai --clobber build/kkguai-<version>-macos-arm64.dmg build/kkguai-<version>-macos-arm64.zip`。
+- 发版用 `gh api repos/MadeBy19/WindowBridge/releases --input <json>`（`gh release create` 会因 workflow scope 报错），然后 `gh release upload v<version> -R MadeBy19/WindowBridge --clobber build/kkguai-<version>-macos-arm64.dmg build/WindowBridge-<version>-arm64.dmg build/WindowBridge-<version>-macos-arm64.zip`。
 - notes 用中文，逐条写清楚对应哪条反馈、怎么修的；没验证到的不要写"已修复"。
 - `git add -A && git commit -m "fix: ..."`，然后 `git -c http.postBuffer=524288000 push origin main`。
 - 任何一步失败：`git checkout -- .` 回滚，不发版，把原因写进日志。

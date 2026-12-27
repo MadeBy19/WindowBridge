@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Pstsc.app with bundled FreeRDP and packs it into build/Pstsc-<version>.dmg:
+# Builds WindowBridge.app with bundled FreeRDP and packs it into build/WindowBridge-<version>.dmg:
 # the app on the left, an Applications shortcut on the right, an arrow in between.
 # 사용법: scripts/build-dmg.sh
 set -euo pipefail
@@ -7,15 +7,15 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 scripts/build-app.sh --no-install
 
-version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' build/Pstsc.app/Contents/Info.plist)"
-dmg="build/Pstsc-$version.dmg"
+version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' build/WindowBridge.app/Contents/Info.plist)"
+dmg="build/WindowBridge-$version.dmg"
 staging="build/dmg"
-rw="build/Pstsc-rw.dmg"
-volume="Pstsc"
+rw="build/WindowBridge-rw.dmg"
+volume="WindowBridge"
 
 rm -rf "$staging" "$rw" "$dmg"
 mkdir -p "$staging/.background"
-cp -R build/Pstsc.app "$staging/"
+cp -R build/WindowBridge.app "$staging/"
 ln -s /Applications "$staging/Applications"
 swift scripts/dmg-background.swift "$staging/.background/background.png"
 
@@ -36,7 +36,7 @@ tell application "Finder"
         set icon size of viewOptions to 128
         set text size of viewOptions to 13
         set background picture of viewOptions to file ".background:background.png"
-        set position of item "Pstsc.app" of container window to {150, 190}
+        set position of item "WindowBridge.app" of container window to {150, 190}
         set position of item "Applications" of container window to {450, 190}
         update without registering applications
         delay 1

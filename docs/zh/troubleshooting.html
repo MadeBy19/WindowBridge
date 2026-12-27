@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindowBridge 排障</title>
+<link rel="canonical" href="https://madeby19.github.io/WindowBridge/zh/troubleshooting.html">
+<link rel="icon" href="../assets/mark.svg">
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:17px/1.65 system-ui;color:#172132}h2{margin-top:2em}a{color:#1260ac}pre{padding:1rem;background:#eff5fa;overflow:auto}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a href="index.html">WindowBridge</a>
+<main>
+<h1>WindowBridge 排障</h1>
+<p><strong>中文</strong> · <a href="../troubleshooting.html">English</a></p>
+<p>按「症状」找，不要从头读。</p>
+<p>如果你还没装好，先看 <a href="https://github.com/MadeBy19/WindowBridge#安装">README 的安装步骤</a>。</p>
+<hr />
+<h2>连不上 Windows 电脑</h2>
+<p><strong>先确认这台 Windows 本身能被远程桌面连上。</strong> 用微软的 Windows App（原 Microsoft Remote Desktop）试一次；如果它也连不上，问题在 Windows 或网络，不在 WindowBridge。</p>
+<p>逐项检查：</p>
+<ol>
+<li><strong>Windows 版本</strong>：需要专业版或企业版。家庭版不能作为 RDP 主机。</li>
+<li><strong>远程桌面开关</strong>：设置 → 系统 → 远程桌面 → 打开。或在管理员 PowerShell 运行：</li>
+</ol>
+<p><code>powershell
+   Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
+   Enable-NetFirewallRule -Group '@FirewallAPI.dll,-28752'</code></p>
+<ol>
+<li><strong>地址对不对</strong>：局域网用内网 IP；Tailscale 用 100.x 地址；不要填 <code>localhost</code>。</li>
+<li><strong>网络可达</strong>：在 Mac 上 <code>ping</code> 或 <code>nc -vz &lt;地址&gt; 3389</code>。Tailscale 里两台机器都要在线。</li>
+<li><strong>端口</strong>：默认 3389。公司网络或云主机可能改了端口或封了 3389。</li>
+<li><strong>路由器/防火墙</strong>：只在局域网用，就别把 3389 映射到公网；跨网请用 VPN 或 Tailscale。</li>
+</ol>
+<h2>提示账号或密码错误</h2>
+<ul>
+<li>账号格式：本地账号用 <code>电脑名\用户名</code> 或 <code>.\用户名</code>；域账号用 <code>域\用户名</code>。</li>
+<li>微软账号：先在本机确认能用「用户名 + PIN/密码」登录远程桌面。有时需要改用 Microsoft 账户邮箱。</li>
+<li><strong>空密码不能用于 RDP</strong>。Windows 默认禁止空密码网络登录，请先给账号设置密码。</li>
+<li>密码里如果有特殊字符，确认输入法没有把全角字符打进去。</li>
+</ul>
+<h2>连上后马上断开，或者一直重连</h2>
+<p>最常见的原因：<strong>同一个账号已经有一个桌面会话</strong>。</p>
+<p>RemoteApp 的「按程序开窗口」模式需要目标账号没有已登录的桌面会话。如果这个账号正登录在：</p>
+<ul>
+<li>Windows 电脑前面（控制台会话），或</li>
+<li>另一台机器上的远程桌面（Windows App 等），</li>
+</ul>
+<p>WindowBridge 就连不上，或者连上后被服务器踢掉。</p>
+<p>处理方式：</p>
+<ol>
+<li>在那个会话里注销（不是断开），或</li>
+<li>在 WindowBridge 里使用「注销现有会话后连接」，或</li>
+<li>给 WindowBridge 单独用一个账号，并导入 仓库 remote 目录里的 <code>single-session.reg</code>，避免多会话。</li>
+</ol>
+<h2>程序列表是空的，或点了没反应</h2>
+<ol>
+<li>确认 仓库 remote 目录里的 <strong><code>enable-remoteapp.reg</code> 已经以管理员权限导入</strong>，并且 Windows 已重启。它会允许未注册为 RemoteApp 的程序以窗口方式运行。</li>
+<li>确认 Windows 的远程桌面设置里没有限制程序列表。</li>
+<li>在 Windows 上运行 <code>remote/diagnose.ps1</code>（管理员），把输出贴到 issue 里。脚本会检查 RDP 开关、防火墙、会话和 RemoteApp 策略。</li>
+</ol>
+<h2>中文输入法打不出字，或出现重复的字</h2>
+<ul>
+<li>用 Mac 输入法打字：拼音候选框应该出现在 Mac 上，选完的字进入远端程序。</li>
+<li>远端 Windows 保持 <strong>英文键盘（en-US）</strong> 为默认输入法，避免远端再合成一遍。如果远端只剩中文输入法，请在 Windows 设置里添加 en-US 并设为默认。</li>
+<li>确认用的是 0.1.1 或更新的版本（早期版本可能没有正确的 Unicode 输入协商）。</li>
+<li>如果只有在某个特定程序里失效，在 issue 里写明程序名和输入法。</li>
+</ul>
+<h2>字发虚、不清晰</h2>
+<ul>
+<li>WindowBridge 按 200% 会话缩放、2× 像素渲染。请确认 Mac 的显示器没有处在会改变逻辑分辨率的缩放模式（系统设置 → 显示器）。</li>
+<li>如果是外接显示器，确认窗口在正确的屏幕上，然后重新连接一次，让会话按新的显示器布局协商。</li>
+<li>仍然模糊：附上截图、显示器型号、macOS 版本和「关于本机 → 显示器」里的分辨率。</li>
+</ul>
+<h2>窗口拖动卡、缩放有黑边</h2>
+<ul>
+<li>0.1.1 修复了缩放后右/下边缘的黑条。先在「关于 WindowBridge」里确认版本。</li>
+<li>拖动和缩放先在 Mac 本地完成，松手后才同步给远端；如果松手后窗口「跳」一下，通常是网络延迟，不是渲染问题。</li>
+<li>网络延迟高时，先排除 Wi-Fi 和跨公网；局域网直连或 Tailscale 通常更稳。</li>
+</ul>
+<h2>多显示器不对</h2>
+<ul>
+<li>连接前先把 Mac 的显示器排列好（系统设置 → 显示器 → 排列）。</li>
+<li>WindowBridge 会把 Mac 的布局同步给远端；连接后再改布局，需要重新连接一次。</li>
+<li>如果窗口只能停在主屏，附上显示器数量和排列截图。</li>
+</ul>
+<h2>安全建议</h2>
+<ul>
+<li><strong>不要把 3389 直接暴露在公网。</strong> 用 Tailscale、WireGuard 或其他 VPN。</li>
+<li>给远程账号设置强密码；不要用空密码。</li>
+<li>RDP 传输本身是加密的，但暴露端口会带来扫描和爆破风险。</li>
+<li>WindowBridge 只保存连接信息在你本机的钥匙串里；不会上传到任何服务器。</li>
+</ul>
+<h2>卸载</h2>
+<pre><code class="language-bash">rm -rf /Applications/WindowBridge.app
+</code></pre>
+<p>连接配置和钥匙串条目可以在「钥匙串访问」里搜索 <code>pstsc</code> 删除。</p>
+<hr />
+<h2>还解决不了？</h2>
+<p>开一个 <a href="https://github.com/MadeBy19/WindowBridge/issues">issue</a>，附上：</p>
+<ul>
+<li>macOS 版本、Mac 型号（Apple Silicon / Intel）</li>
+<li>Windows 版本（10/11，专业版/家庭版）</li>
+<li>网络方式（局域网 / VPN / Tailscale）</li>
+<li>WindowBridge 版本</li>
+<li>复现步骤和截图；日志在 <code>~/Library/Logs/Pstsc/</code></li>
+<li>Windows 上 <code>diagnose.ps1</code> 的输出（注意先删掉密码等敏感信息）</li>
+</ul>
+</main>
+</body>
+</html>

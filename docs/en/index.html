@@ -2,26 +2,26 @@
 <html lang="en" data-lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kkguai — Run Windows apps as native Mac windows</title>
-<meta name="description" content="kkguai is a free, open-source RemoteApp client for macOS: every Windows app opens as its own native Mac window. No virtual machine, no full remote desktop, no Parallels subscription.">
-<link rel="canonical" href="https://kkguai666.github.io/kkguai/en/">
-<link rel="alternate" hreflang="zh-CN" href="https://kkguai666.github.io/kkguai/">
-<link rel="alternate" hreflang="en" href="https://kkguai666.github.io/kkguai/en/">
-<link rel="alternate" hreflang="x-default" href="https://kkguai666.github.io/kkguai/">
+<title>WindowBridge — Run Windows apps as native Mac windows</title>
+<meta name="description" content="WindowBridge is a free, open-source RemoteApp client for macOS: every Windows app opens as its own native Mac window. No virtual machine, no full remote desktop, no Parallels subscription.">
+<link rel="canonical" href="https://madeby19.github.io/WindowBridge/">
+<link rel="alternate" hreflang="zh-CN" href="https://madeby19.github.io/WindowBridge/zh/">
+<link rel="alternate" hreflang="en" href="https://madeby19.github.io/WindowBridge/">
+<link rel="alternate" hreflang="x-default" href="https://madeby19.github.io/WindowBridge/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="kkguai — Run Windows apps as native Mac windows">
+<meta property="og:title" content="WindowBridge — Run Windows apps as native Mac windows">
 <meta property="og:description" content="No virtual machine, no full remote desktop, no Parallels subscription. Free and open source.">
-<meta property="og:url" content="https://kkguai666.github.io/kkguai/en/">
-<meta property="og:image" content="https://kkguai666.github.io/kkguai/assets/social-en.png">
+<meta property="og:url" content="https://madeby19.github.io/WindowBridge/">
+<meta property="og:image" content="https://madeby19.github.io/WindowBridge/assets/mark.svg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="kkguai — Run Windows apps as native Mac windows">
+<meta name="twitter:title" content="WindowBridge — Run Windows apps as native Mac windows">
 <meta name="twitter:description" content="No VM, no full remote desktop, no Parallels. Free and open source.">
-<meta name="twitter:image" content="https://kkguai666.github.io/kkguai/assets/social-en.png">
+<meta name="twitter:image" content="https://madeby19.github.io/WindowBridge/assets/mark.svg">
 <meta name="theme-color" content="#09090B">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kkguai666.github.io/kkguai/#website","url":"https://kkguai666.github.io/kkguai/","name":"kkguai","inLanguage":["zh-CN","en"]},{"@type":"SoftwareApplication","@id":"https://kkguai666.github.io/kkguai/#app","name":"kkguai","url":"https://kkguai666.github.io/kkguai/en/","description":"Free, open-source RemoteApp client for macOS: turn Windows apps into native Mac windows. No virtual machine, no full remote desktop, no Parallels.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"RemoteApp / RDP client","operatingSystem":"macOS 14+ (Apple Silicon)","softwareVersion":"0.3.0","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/kkguai666/kkguai/releases/latest","sameAs":["https://github.com/kkguai666/kkguai"],"screenshot":"https://kkguai666.github.io/kkguai/assets/social-en.png","inLanguage":["zh-CN","en"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Windows version do I need?","acceptedAnswer":{"@type":"Answer","text":"Windows 10/11 Pro or Enterprise with Remote Desktop enabled. Windows Home cannot host RDP."}},{"@type":"Question","name":"Does the Windows PC have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes. The apps run on that machine; kkguai only displays their windows and sends input."}},{"@type":"Question","name":"Can I use it outside my LAN?","acceptedAnswer":{"@type":"Answer","text":"Yes, through a VPN, Tailscale or a port forward. Do not expose port 3389 directly to the internet."}},{"@type":"Question","name":"Why the xattr command on first launch?","acceptedAnswer":{"@type":"Answer","text":"The release is not notarized by Apple, so macOS quarantines it after download. Removing the quarantine flag takes one command."}},{"@type":"Question","name":"How is this different from Parallels?","acceptedAnswer":{"@type":"Answer","text":"Parallels runs a full Windows VM and charges a subscription; kkguai uses a Windows PC you already own and is free."}},{"@type":"Question","name":"Does it work on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"The current release is Apple Silicon only. Intel Macs can build from source."}},{"@type":"Question","name":"Is it secure?","acceptedAnswer":{"@type":"Answer","text":"The connection uses standard encrypted RDP. Keep it on a LAN, VPN or Tailscale and use a strong account password."}}]}]}</script>
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://madeby19.github.io/WindowBridge/#website","url":"https://madeby19.github.io/WindowBridge/","name":"WindowBridge","inLanguage":["zh-CN","en"]},{"@type":"SoftwareApplication","@id":"https://madeby19.github.io/WindowBridge/#app","name":"WindowBridge","url":"https://madeby19.github.io/WindowBridge/","description":"Free, open-source RemoteApp client for macOS: turn Windows apps into native Mac windows. No virtual machine, no full remote desktop, no Parallels.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"RemoteApp / RDP client","operatingSystem":"macOS 14+ (Apple Silicon)","softwareVersion":"0.4.0","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/MadeBy19/WindowBridge/releases/latest","sameAs":["https://github.com/MadeBy19/WindowBridge"],"screenshot":"https://madeby19.github.io/WindowBridge/assets/mark.svg","inLanguage":["zh-CN","en"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Windows version do I need?","acceptedAnswer":{"@type":"Answer","text":"Windows 10/11 Pro or Enterprise with Remote Desktop enabled. Windows Home cannot host RDP."}},{"@type":"Question","name":"Does the Windows PC have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes. The apps run on that machine; WindowBridge only displays their windows and sends input."}},{"@type":"Question","name":"Can I use it outside my LAN?","acceptedAnswer":{"@type":"Answer","text":"Yes, through a VPN, Tailscale or a port forward. Do not expose port 3389 directly to the internet."}},{"@type":"Question","name":"Why the xattr command on first launch?","acceptedAnswer":{"@type":"Answer","text":"The release is not notarized by Apple, so macOS quarantines it after download. Removing the quarantine flag takes one command."}},{"@type":"Question","name":"How is this different from Parallels?","acceptedAnswer":{"@type":"Answer","text":"Parallels runs a full Windows VM and charges a subscription; WindowBridge uses a Windows PC you already own and is free."}},{"@type":"Question","name":"Does it work on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"The current release is Apple Silicon only. Intel Macs can build from source."}},{"@type":"Question","name":"Is it secure?","acceptedAnswer":{"@type":"Answer","text":"The connection uses standard encrypted RDP. Keep it on a LAN, VPN or Tailscale and use a strong account password."}}]}]}</script>
 <style>
   :root {
     --bg: #09090B;
@@ -391,20 +391,20 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="kkguai">
+    <a class="brand" href="#top" aria-label="WindowBridge">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="11" width="39" height="30" rx="7" fill="none" stroke="#7CB3EF" stroke-width="3.5"></rect><rect x="20" y="23" width="39" height="30" rx="7" fill="#0A0A0B" stroke="#DADCE1" stroke-width="3.5"></rect><path d="M28 33h10M28 39h16" stroke="#DADCE1" stroke-width="3" stroke-linecap="round"></path></svg>
-      kkguai
+      WindowBridge
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#why">Why</a>
       <a href="#compare">Compare</a>
       <a href="#start">Get started</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/kkguai666/kkguai">GitHub</a>
+      <a href="https://github.com/MadeBy19/WindowBridge">GitHub</a>
     </nav>
     <div class="nav-right">
-      <a class="lang-btn" id="lang" href="../" hreflang="zh-CN" aria-label="切换到中文">中文</a>
-      <a class="btn btn-primary" href="https://github.com/kkguai666/kkguai/releases/latest">Download</a>
+      <a class="lang-btn" id="lang" href="../zh/" hreflang="zh-CN" aria-label="切换到中文">中文</a>
+      <a class="btn btn-primary" href="https://github.com/MadeBy19/WindowBridge/releases/latest">Download</a>
     </div>
   </div>
 </header>
@@ -414,17 +414,18 @@
     <div class="wrap hero-in">
       <span class="kicker"><span class="dot"></span><span>Free &amp; open source · macOS 14+ · Apple Silicon</span></span>
       <h1 id="h1">
-        
+
         <span class="en-only">Run <span class="os-windows">Windows</span> apps<br>as <span class="os-mac">native Mac</span> windows.</span>
       </h1>
       <p class="lede">
-        
+
         <span class="en-only">No virtual machine. No full-screen remote desktop. No second Parallels licence.<br>The Windows PC you already own becomes a second app space for your Mac.</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://github.com/kkguai666/kkguai/releases/latest">Download for macOS</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/kkguai666/kkguai">View on GitHub</a>
+        <a class="btn btn-primary btn-lg" href="https://github.com/MadeBy19/WindowBridge/releases/latest">Download for macOS</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/MadeBy19/WindowBridge">View on GitHub</a>
       </div>
+      <p><small>The current download is v0.4.0 and may still appear as kkguai. The WindowBridge name and English default are in the source code only.</small></p>
       <div class="meta-row">
         <span>Free · MIT</span>
         <span>One window per app</span>
@@ -444,7 +445,7 @@
           </div>
           <div class="win-body">
             <div class="win-menu"><span>File</span><span>Edit</span><span>View</span></div>
-            <div class="note-text"><span class="b">kkguai</span> <span>turns Windows apps<br>into native Mac windows.<br><br>One window per app,<br>one Dock icon each.<br><br>No virtual machine,<br>no full remote desktop.</span><span class="cursor"></span></div>
+            <div class="note-text"><span class="b">WindowBridge</span> <span>turns Windows apps<br>into native Mac windows.<br><br>One window per app,<br>one Dock icon each.<br><br>No virtual machine,<br>no full remote desktop.</span><span class="cursor"></span></div>
           </div>
         </div>
 
@@ -507,7 +508,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="why-h">Not another remote desktop.</h2>
-        <p>Remote desktop tools squeeze an entire Windows screen into one Mac window. kkguai does the opposite: it asks Windows for a single app, and gives that app its own native Mac window. Drag it, resize it, put it next to Mail — it behaves like any other app.</p>
+        <p>Remote desktop tools squeeze an entire Windows screen into one Mac window. WindowBridge does the opposite: it asks Windows for a single app, and gives that app its own native Mac window. Drag it, resize it, put it next to Mail — it behaves like any other app.</p>
       </div>
 
       <div class="split">
@@ -523,7 +524,7 @@
           </div>
         </div>
         <div class="diagram">
-          <div class="diagram-label"><b>kkguai</b><span>One native window per app</span></div>
+          <div class="diagram-label"><b>WindowBridge</b><span>One native window per app</span></div>
           <div class="desk kkg">
             <div class="mini-win mw1"><div class="mb"></div><div class="mc"><i></i><i></i><i></i></div></div>
             <div class="mini-win mw2"><div class="mb"></div><div class="mc"><i></i><i></i><i></i></div></div>
@@ -539,7 +540,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="feat-h">The details that make it feel local.</h2>
-        <p>RemoteApp itself is old technology. What makes kkguai usable every day is the work done on the Mac side.</p>
+        <p>RemoteApp itself is old technology. What makes WindowBridge usable every day is the work done on the Mac side.</p>
       </div>
       <div class="features">
         <div class="feat">
@@ -588,7 +589,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="cmp-h">The honest comparison.</h2>
-        <p>Parallels gives you a Windows machine inside your Mac. kkguai assumes you already have one — and turns its apps into Mac windows for free.</p>
+        <p>Parallels gives you a Windows machine inside your Mac. WindowBridge assumes you already have one — and turns its apps into Mac windows for free.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -596,7 +597,7 @@
           <thead>
             <tr>
               <th scope="col"></th>
-              <th scope="col" class="us">kkguai<span class="tagline">Free · open source</span></th>
+              <th scope="col" class="us">WindowBridge<span class="tagline">Free · open source</span></th>
               <th scope="col">Parallels Desktop<span class="tagline">Coherence mode</span></th>
               <th scope="col">Microsoft Windows App</th>
               <th scope="col">UTM</th>
@@ -625,11 +626,11 @@
       <div class="steps">
         <div class="step">
           <h3>Turn on Remote Desktop on Windows</h3>
-          <p>Run these two lines in an administrator PowerShell, then import <code>enable-remoteapp.reg</code> from the release (administrator, required). <code>Windows Home cannot host RDP</code>.</p>
+          <p>Run both commands in PowerShell as an administrator, then import <code>enable-remoteapp.reg</code> from the <a href="https://github.com/MadeBy19/WindowBridge/tree/main/remote">remote folder</a> and restart Windows. <code>Windows Home cannot host RDP</code>.</p>
         </div>
         <div class="step">
-          <h3>Install kkguai on the Mac</h3>
-          <p>Download the .dmg, drag kkguai into Applications, and open it. Because the build is not notarized yet, run the xattr line once.</p>
+          <h3>Install WindowBridge on the Mac</h3>
+          <p>Open <code>kkguai-0.4.0-macos-arm64.dmg</code> and drag <code>kkguai.app</code> to Applications. This release is not notarized.</p>
         </div>
         <div class="step">
           <h3>Connect and pick an app</h3>
@@ -669,7 +670,7 @@
         </details>
         <details>
           <summary><span>Does the Windows PC have to stay on?</span><span class="plus">+</span></summary>
-          <div class="answer">Yes. The apps run on that machine; kkguai only displays their windows and sends your input. If it sleeps or disconnects, the windows disappear.</div>
+          <div class="answer">Yes. The apps run on that machine; WindowBridge only displays their windows and sends your input. If it sleeps or disconnects, the windows disappear.</div>
         </details>
         <details>
           <summary><span>Can I use it outside my LAN?</span><span class="plus">+</span></summary>
@@ -681,7 +682,7 @@
         </details>
         <details>
           <summary><span>How is this different from Parallels?</span><span class="plus">+</span></summary>
-          <div class="answer">Parallels runs a whole Windows virtual machine on your Mac and needs its own subscription plus a Windows licence. kkguai uses a Windows PC you already have, so it costs nothing and doesn't take RAM or CPU from the Mac. The trade-off: that PC must be reachable.</div>
+          <div class="answer">Parallels runs a whole Windows virtual machine on your Mac and needs its own subscription plus a Windows licence. WindowBridge uses a Windows PC you already have, so it costs nothing and doesn't take RAM or CPU from the Mac. The trade-off: that PC must be reachable.</div>
         </details>
         <details>
           <summary><span>Does it work on Intel Macs?</span><span class="plus">+</span></summary>
@@ -700,21 +701,21 @@
       <h2>Your Windows PC is already the second Mac you needed.</h2>
       <p>Free, MIT-licensed, and small enough to read. If it saves you a Parallels subscription, a star is the best way to say thanks.</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://github.com/kkguai666/kkguai/releases/latest">Download kkguai</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/kkguai666/kkguai">Star on GitHub</a>
+        <a class="btn btn-primary btn-lg" href="https://github.com/MadeBy19/WindowBridge/releases/latest">Download v0.4.0</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/MadeBy19/WindowBridge">Star on GitHub</a>
       </div>
     </div>
     <footer>
       <div class="wrap foot">
         <a class="brand" href="#top">
           <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="11" width="39" height="30" rx="7" fill="none" stroke="#7CB3EF" stroke-width="3.5"></rect><rect x="20" y="23" width="39" height="30" rx="7" fill="#0A0A0B" stroke="#DADCE1" stroke-width="3.5"></rect><path d="M28 33h10M28 39h16" stroke="#DADCE1" stroke-width="3" stroke-linecap="round"></path></svg>
-          kkguai
+          WindowBridge
         </a>
         <span>MIT licensed · built on Pstsc</span>
         <span class="spacer"></span>
-        <a href="https://github.com/kkguai666/kkguai">Repository</a>
-        <a href="https://github.com/kkguai666/kkguai/releases">Releases</a>
-        <a href="https://github.com/kkguai666/kkguai/issues">Issues</a>
+        <a href="https://github.com/MadeBy19/WindowBridge">Repository</a>
+        <a href="https://github.com/MadeBy19/WindowBridge/releases">Releases</a>
+        <a href="https://github.com/MadeBy19/WindowBridge/issues">Issues</a>
         <a href="remoteapp-guide.html">RemoteApp guide</a>
         <a href="vs-parallels.html">Comparison</a>
         <a href="faq.html">FAQ</a>

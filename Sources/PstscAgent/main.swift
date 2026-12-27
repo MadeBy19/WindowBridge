@@ -52,7 +52,7 @@ if CommandLine.arguments.contains("--self-test") {
 }
 
 guard acquireSingleInstanceLock() else {
-    FileHandle.standardError.write(Data("[pstsc] Pstsc is already running; quit the other instance first.\n".utf8))
+    FileHandle.standardError.write(Data("[pstsc] WindowBridge is already running. Quit the other instance first.\n".utf8))
     exit(1)
 }
 

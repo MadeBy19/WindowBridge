@@ -365,9 +365,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
             }
         }
         menu.addItem(.separator())
-        let open = menu.addItem(withTitle: L("kkguai 열기"), action: #selector(showConnectWindow), keyEquivalent: "")
+        let open = menu.addItem(withTitle: L("WindowBridge 열기"), action: #selector(showConnectWindow), keyEquivalent: "")
         open.target = self
-        let quit = menu.addItem(withTitle: L("kkguai 종료"), action: #selector(NSApplication.terminate(_:)),
+        let quit = menu.addItem(withTitle: L("WindowBridge 종료"), action: #selector(NSApplication.terminate(_:)),
                                 keyEquivalent: "q")
         quit.target = NSApp
         return menu
@@ -953,7 +953,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         // program failing is usually a bad path. Code 3 = not in the allow list.
         if isHelper {
             tearDownSession()
-            connectWindow.setBusy(false, status: L("이 원격 PC는 아직 kkguai 연결 준비가 되어 있지 않습니다. 저장소의 enable-remoteapp.reg를 원격 PC에서 실행하고 재시작한 뒤 다시 연결하세요."))
+            connectWindow.setBusy(false, status: L("이 원격 PC는 아직 WindowBridge 연결 준비가 되어 있지 않습니다. 저장소의 enable-remoteapp.reg를 원격 PC에서 실행하고 재시작한 뒤 다시 연결하세요."))
             connectWindow.showWindow(nil)
             NSApp.activate()
             return
@@ -992,7 +992,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         let main = NSMenu()
 
         let appItem = NSMenuItem()
-        let appMenu = NSMenu()
+        let appMenu = NSMenu(title: "WindowBridge")
+        appMenu.addItem(withTitle: L("WindowBridge 정보"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: L("WindowBridge 도움말"), action: #selector(openWindowBridgeHelp), keyEquivalent: "?")
+        appMenu.addItem(.separator())
         appMenu.addItem(withTitle: L("Windows 시작"), action: #selector(openWindowsStart), keyEquivalent: "")
         appMenu.addItem(withTitle: L("시작 메뉴 (어디서나 ⌥Space)"), action: #selector(showLauncher), keyEquivalent: "")
         appMenu.addItem(withTitle: L("다음 원격 창 (⌥`)"), action: #selector(cycleRemoteWindows), keyEquivalent: "")
@@ -1006,7 +1009,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
                                              action: #selector(toggleShareClipboard), keyEquivalent: "")
         autoConnectItem = appMenu.addItem(withTitle: L("실행하면 자동 연결 (키체인에 저장)"),
                                           action: #selector(toggleAutoConnect), keyEquivalent: "")
-        loginItemItem = appMenu.addItem(withTitle: L("로그인 시 kkguai 열기"), action: #selector(toggleLoginItem), keyEquivalent: "")
+        loginItemItem = appMenu.addItem(withTitle: L("로그인 시 WindowBridge 열기"), action: #selector(toggleLoginItem), keyEquivalent: "")
         appMenu.addItem(withTitle: L("Launchpad 앱 폴더 열기"), action: #selector(openLaunchersFolder), keyEquivalent: "")
         appMenu.addItem(withTitle: L("원격 PC 리소스 사용량…"), action: #selector(showRemoteResources), keyEquivalent: "")
         appMenu.addItem(.separator())
@@ -1016,7 +1019,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         updateToggleItems()
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: L("연결 끊기"), action: #selector(disconnect), keyEquivalent: "")
-        appMenu.addItem(withTitle: L("kkguai 종료"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: L("WindowBridge 종료"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
 
@@ -1047,6 +1050,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         appMenu.addItem(profileItem)
 
         NSApp.mainMenu = main
+    }
+
+    @objc private func openWindowBridgeHelp() {
+        if let url = URL(string: FirstRun.siteURL + "/remoteapp-guide.html") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     private func updateToggleItems() {
@@ -1082,7 +1091,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         if let error = LoginItem.setEnabled(!LoginItem.isEnabled) {
             let alert = NSAlert()
             alert.messageText = L("로그인 항목을 바꾸지 못했습니다")
-            alert.informativeText = L("응용 프로그램 폴더의 kkguai.app으로 실행했을 때만 설정할 수 있습니다.\n%@", error)
+            alert.informativeText = L("응용 프로그램 폴더의 WindowBridge.app으로 실행했을 때만 설정할 수 있습니다.\n%@", error)
             alert.runModal()
         }
         updateToggleItems()
@@ -1262,7 +1271,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         scroll.hasVerticalScroller = true
         let alert = NSAlert()
         alert.messageText = L("원격 PC 리소스 사용량")
-        alert.informativeText = L("kkguai 연결 세션의 프로세스와 원격 데스크톱 서비스를 3초 동안 측정했습니다.")
+        alert.informativeText = L("WindowBridge 연결 세션의 프로세스와 원격 데스크톱 서비스를 3초 동안 측정했습니다.")
         alert.accessoryView = scroll
         NSApp.activate()
         alert.runModal()
@@ -1353,14 +1362,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, RDPSessionDelegate, NS
         move.target = self
         move.isEnabled = NSScreen.screens.count > 1
         // 报障和沟通时经常要把窗口标题发给别人，从菜单里复制比手打准。
-        let copyTitle = menu.addItem(withTitle: L("复制窗口标题"), action: #selector(copyRemoteWindowTitle), keyEquivalent: "")
+        let copyTitle = menu.addItem(withTitle: L("창 제목 복사"), action: #selector(copyRemoteWindowTitle), keyEquivalent: "")
         copyTitle.target = self
         copyTitle.isEnabled = activeRemoteWindow != nil
         // 开了十几个远程窗口之后，一键全收起来比一个个点快。
-        let minimizeAll = menu.addItem(withTitle: L("全部最小化"), action: #selector(minimizeAllRemoteWindows), keyEquivalent: "")
+        let minimizeAll = menu.addItem(withTitle: L("모두 최소화"), action: #selector(minimizeAllRemoteWindows), keyEquivalent: "")
         minimizeAll.target = self
         minimizeAll.isEnabled = !(windowManager?.appWindows ?? []).filter(\.isVisible).isEmpty
-        let restoreAll = menu.addItem(withTitle: L("全部恢复"), action: #selector(restoreAllRemoteWindows), keyEquivalent: "")
+        let restoreAll = menu.addItem(withTitle: L("모두 복원"), action: #selector(restoreAllRemoteWindows), keyEquivalent: "")
         restoreAll.target = self
         restoreAll.isEnabled = !(windowManager?.appWindows ?? []).isEmpty
         menu.addItem(.separator())

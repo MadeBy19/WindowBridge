@@ -26,14 +26,14 @@ struct FeedbackPayload {
             .first.map(String.init)?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let short = firstLine.count > 60 ? String(firstLine.prefix(60)) + "…" : firstLine
-        return short.isEmpty ? "[kkguai] 피드백" : "[kkguai] \(short)"
+        return short.isEmpty ? "[WindowBridge] Feedback" : "[WindowBridge] \(short)"
     }
 
     /// Everything the maintainer needs to judge a report without asking back.
     var body: String {
         var lines = ["Message:", message, "", "---"]
         if !contact.isEmpty { lines.append("Contact: \(contact)") }
-        lines.append("App: kkguai \(Self.appVersion)")
+        lines.append("App: WindowBridge \(Self.appVersion)")
         lines.append("macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)")
         lines.append("Language: \(UILanguage.current)")
         lines.append("Date: \(ISO8601DateFormatter().string(from: Date()))")
@@ -47,7 +47,7 @@ struct FeedbackPayload {
     func json() throws -> Data {
         var fields: [String: Any] = [
             "_subject": subject,
-            "name": "kkguai feedback",
+            "name": "WindowBridge feedback",
             "message": body,
             "_template": "box",
             "_captcha": "false",
@@ -77,7 +77,7 @@ final class FeedbackSender {
         request.setValue("XMLHttpRequest", forHTTPHeaderField: "X-Requested-With")
         request.setValue(FeedbackConfig.origin, forHTTPHeaderField: "Origin")
         request.setValue(FeedbackConfig.origin + "/", forHTTPHeaderField: "Referer")
-        request.setValue("kkguai/\(FeedbackPayload.appVersion) (macOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue("WindowBridge/\(FeedbackPayload.appVersion) (macOS)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 20
         do {
             request.httpBody = try payload.json()
@@ -122,7 +122,7 @@ final class FeedbackWindowController: NSWindowController, NSTextViewDelegate {
     init() {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 380),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = L("kkguai — 피드백 보내기")
+        window.title = L("WindowBridge — 피드백 보내기")
         super.init(window: window)
 
         let hint = NSTextField(labelWithString: L("불편한 점이나 원하는 기능을 알려 주세요. 모든 메시지를 읽습니다."))

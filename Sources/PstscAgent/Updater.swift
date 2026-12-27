@@ -4,7 +4,12 @@ import AppKit
 /// signature and swaps the app on disk, then relaunches. No browser round-trip.
 final class Updater: NSObject, URLSessionDownloadDelegate {
     static let shared = Updater()
-    static let repo = "kkguai666/kkguai"
+    static let repo = "MadeBy19/WindowBridge"
+
+    // Keep updating in place. Older installations use the legacy DMG layout.
+    private static var appName: String {
+        Bundle.main.bundlePath == "/Applications/kkguai.app" ? "kkguai.app" : "WindowBridge.app"
+    }
 
     struct Release {
         let version: String
@@ -54,7 +59,7 @@ final class Updater: NSObject, URLSessionDownloadDelegate {
     func check(completion: @escaping (Result<Release?, Error>) -> Void) {
         var request = URLRequest(url: URL(string: "https://api.github.com/repos/\(Self.repo)/releases/latest")!)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("kkguai-updater/\(Self.currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("WindowBridge-updater/\(Self.currentVersion)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 20
         session.dataTask(with: request) { data, _, error in
             DispatchQueue.main.async {
@@ -74,7 +79,10 @@ final class Updater: NSObject, URLSessionDownloadDelegate {
                     return
                 }
                 let assets = json["assets"] as? [[String: Any]] ?? []
-                guard let asset = assets.first(where: { ($0["name"] as? String)?.hasSuffix("-macos-arm64.dmg") == true }),
+                let filename = Self.appName == "kkguai.app"
+                    ? "kkguai-\(version)-macos-arm64.dmg"
+                    : "WindowBridge-\(version)-arm64.dmg"
+                guard let asset = assets.first(where: { ($0["name"] as? String) == filename }),
                       let urlString = asset["browser_download_url"] as? String,
                       let url = URL(string: urlString) else {
                     completion(.failure(UpdateError.noAsset))
@@ -127,7 +135,7 @@ final class Updater: NSObject, URLSessionDownloadDelegate {
         }
         guard shell("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-mountpoint", mount,
                                          dmg.path]) != nil,
-              shell("/usr/bin/codesign", ["--verify", "--deep", "--strict", mount + "/kkguai.app"]) != nil else {
+              shell("/usr/bin/codesign", ["--verify", "--deep", "--strict", mount + "/\(appName)"]) != nil else {
             throw UpdateError.installFailed
         }
     }
@@ -143,16 +151,16 @@ final class Updater: NSObject, URLSessionDownloadDelegate {
         if ! /usr/bin/hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$dmg" >/dev/null 2>&1; then
             exit 1
         fi
-        if ! /usr/bin/codesign --verify --deep --strict "$mnt/kkguai.app" >/dev/null 2>&1; then
+        if ! /usr/bin/codesign --verify --deep --strict "$mnt/\(appName)" >/dev/null 2>&1; then
             /usr/bin/hdiutil detach "$mnt" -quiet; exit 1
         fi
-        rm -rf /Applications/kkguai.app
-        if ! /usr/bin/ditto "$mnt/kkguai.app" /Applications/kkguai.app; then
+        rm -rf /Applications/\(appName)
+        if ! /usr/bin/ditto "$mnt/\(appName)" /Applications/\(appName); then
             /usr/bin/hdiutil detach "$mnt" -quiet; exit 1
         fi
-        /usr/bin/xattr -dr com.apple.quarantine /Applications/kkguai.app 2>/dev/null
+        /usr/bin/xattr -dr com.apple.quarantine /Applications/\(appName) 2>/dev/null
         /usr/bin/hdiutil detach "$mnt" -quiet
-        /usr/bin/open /Applications/kkguai.app
+        /usr/bin/open /Applications/\(appName)
         """
         let path = NSTemporaryDirectory() + "kkguai-install.sh"
         try script.write(toFile: path, atomically: true, encoding: .utf8)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Reads kkguai feedback from the maintainer's Gmail through the win01 helper.
+"""Reads WindowBridge feedback from the maintainer's Gmail through the win01 helper.
 
 Feedback reaches Gmail as FormSubmit submissions with the subject prefix
-"[kkguai]". The OAuth token and the proxy live on win01, so this script calls
+"[kkguai]" or "[WindowBridge]". The OAuth token and the proxy live on win01, so this script calls
 the gmail.mjs helper there over SSH instead of keeping a second copy of the
 credentials on the Mac.
 
@@ -33,7 +33,7 @@ REMOTE_CMD = r"C:\Users\Administrator\.claude\skills\gmail-api\scripts\kkguai.cm
 # Only FormSubmit's own mail. Gmail's search covers Sent too, so a copy we mail to ourselves
 # (--forward-to) would come back as new feedback on the next run and be copied again, forever.
 # in:anywhere matters: FormSubmit mail often lands in Spam, and a plain search skips it.
-QUERY = 'in:anywhere subject:[kkguai] from:submissions@formsubmit.co newer_than:120d'
+QUERY = 'in:anywhere {subject:[kkguai] subject:[WindowBridge]} from:submissions@formsubmit.co newer_than:120d'
 OWN_ADDRESS = 'sou79532@gmail.com'
 STATE_VERSION = 1
 
